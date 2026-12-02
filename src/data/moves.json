@@ -1,0 +1,4965 @@
+[
+  {
+    "id": "accelerock",
+    "name": "Accelerock",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "acidarmor",
+    "name": "Acid Armor",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Defense by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "acidspray",
+    "name": "Acid Spray",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 40,
+    "description": "100% chance to lower the target's Sp. Def by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "acrobatics",
+    "name": "Acrobatics",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 55,
+    "isContact": true,
+    "description": "Power doubles if the user has no held item.",
+    "accuracy": 100
+  },
+  {
+    "id": "acupressure",
+    "name": "Acupressure",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises a random stat of the user or an ally by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "aerialace",
+    "name": "Aerial Ace",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "This move does not check accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "afteryou",
+    "name": "After You",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target makes its move right after the user.",
+    "accuracy": true
+  },
+  {
+    "id": "agility",
+    "name": "Agility",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Speed by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "aircutter",
+    "name": "Air Cutter",
+    "type": "Flying",
+    "category": "Special",
+    "basePower": 60,
+    "isSpread": true,
+    "description": "High critical hit ratio. Hits adjacent foes.",
+    "accuracy": 95
+  },
+  {
+    "id": "airslash",
+    "name": "Air Slash",
+    "type": "Flying",
+    "category": "Special",
+    "basePower": 75,
+    "description": "30% chance to make the target flinch.",
+    "accuracy": 95
+  },
+  {
+    "id": "alluringvoice",
+    "name": "Alluring Voice",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 80,
+    "isSound": true,
+    "description": "100% confuse target that had a stat rise this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "allyswitch",
+    "name": "Ally Switch",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 2,
+    "description": "User and ally swap positions; using again can fail.",
+    "accuracy": true
+  },
+  {
+    "id": "amnesia",
+    "name": "Amnesia",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Sp. Def by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "ancientpower",
+    "name": "Ancient Power",
+    "type": "Rock",
+    "category": "Special",
+    "basePower": 60,
+    "description": "10% chance to raise all stats by 1 (not acc/eva).",
+    "accuracy": 100
+  },
+  {
+    "id": "appleacid",
+    "name": "Apple Acid",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 90,
+    "description": "100% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "aquacutter",
+    "name": "Aqua Cutter",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 70,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "aquajet",
+    "name": "Aqua Jet",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "aquaring",
+    "name": "Aqua Ring",
+    "type": "Water",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User recovers 1/16 max HP per turn.",
+    "accuracy": true
+  },
+  {
+    "id": "aquastep",
+    "name": "Aqua Step",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "100% chance to raise the user's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "aquatail",
+    "name": "Aqua Tail",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 90
+  },
+  {
+    "id": "armorcannon",
+    "name": "Armor Cannon",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 120,
+    "description": "Lowers the user's Defense and Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "aromaticmist",
+    "name": "Aromatic Mist",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises an ally's Sp. Def by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "assurance",
+    "name": "Assurance",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "Power doubles if target was damaged this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "attract",
+    "name": "Attract",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "A target of the opposite gender gets infatuated.",
+    "accuracy": 100
+  },
+  {
+    "id": "aurasphere",
+    "name": "Aura Sphere",
+    "type": "Fighting",
+    "category": "Special",
+    "basePower": 80,
+    "description": "This move does not check accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "aurawheel",
+    "name": "Aura Wheel",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 110,
+    "description": "Morpeko: Electric; Hangry: Dark; 100% +1 Spe.",
+    "accuracy": 100
+  },
+  {
+    "id": "auroraveil",
+    "name": "Aurora Veil",
+    "type": "Ice",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, damage to allies halved. Snow only.",
+    "accuracy": true
+  },
+  {
+    "id": "avalanche",
+    "name": "Avalanche",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "Power doubles if user is damaged by the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "axekick",
+    "name": "Axe Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "30% confusion. User loses 50% max HP if miss.",
+    "accuracy": 90
+  },
+  {
+    "id": "babydolleyes",
+    "name": "Baby-Doll Eyes",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 1,
+    "description": "Lowers the target's Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "banefulbunker",
+    "name": "Baneful Bunker",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "Protects from moves. Contact: poison.",
+    "accuracy": true
+  },
+  {
+    "id": "barbbarrage",
+    "name": "Barb Barrage",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 60,
+    "description": "50% psn. 2x power if target already poisoned.",
+    "accuracy": 100
+  },
+  {
+    "id": "batonpass",
+    "name": "Baton Pass",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User switches, passing stat changes and more.",
+    "accuracy": true
+  },
+  {
+    "id": "beakblast",
+    "name": "Beak Blast",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 120,
+    "description": "Burns on contact with the user before it moves.",
+    "accuracy": 100
+  },
+  {
+    "id": "beatup",
+    "name": "Beat Up",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 0,
+    "description": "All healthy allies aid in damaging the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "belch",
+    "name": "Belch",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 120,
+    "description": "Cannot be selected until the user eats a Berry.",
+    "accuracy": 90
+  },
+  {
+    "id": "bellydrum",
+    "name": "Belly Drum",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User loses 50% max HP. Maximizes Attack.",
+    "accuracy": true
+  },
+  {
+    "id": "bind",
+    "name": "Bind",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 15,
+    "isContact": true,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 85
+  },
+  {
+    "id": "bite",
+    "name": "Bite",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "30% chance to make the target flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "bitterblade",
+    "name": "Bitter Blade",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "bittermalice",
+    "name": "Bitter Malice",
+    "type": "Ghost",
+    "category": "Special",
+    "basePower": 75,
+    "description": "100% chance to lower the target's Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "blastburn",
+    "name": "Blast Burn",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 150,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "blazekick",
+    "name": "Blaze Kick",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "High critical hit ratio. 10% chance to burn.",
+    "accuracy": 90
+  },
+  {
+    "id": "blizzard",
+    "name": "Blizzard",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 110,
+    "isSpread": true,
+    "description": "10% chance to freeze foe(s). Can't miss in Snow.",
+    "accuracy": 70
+  },
+  {
+    "id": "block",
+    "name": "Block",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Prevents the target from switching out.",
+    "accuracy": true
+  },
+  {
+    "id": "bodypress",
+    "name": "Body Press",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "Uses user's Def stat as Atk in damage calculation.",
+    "accuracy": 100
+  },
+  {
+    "id": "bodyslam",
+    "name": "Body Slam",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "30% chance to paralyze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "bonerush",
+    "name": "Bone Rush",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 30,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "boomburst",
+    "name": "Boomburst",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 140,
+    "isSpread": true,
+    "isSound": true,
+    "description": "No additional effect. Hits adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "bounce",
+    "name": "Bounce",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "Bounces turn 1. Hits turn 2. 30% paralyze.",
+    "accuracy": 85
+  },
+  {
+    "id": "bravebird",
+    "name": "Brave Bird",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil.",
+    "accuracy": 100
+  },
+  {
+    "id": "breakingswipe",
+    "name": "Breaking Swipe",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 60,
+    "isSpread": true,
+    "isContact": true,
+    "description": "100% chance to lower the foe(s) Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "brickbreak",
+    "name": "Brick Break",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "Destroys screens, unless the target is immune.",
+    "accuracy": 100
+  },
+  {
+    "id": "brutalswing",
+    "name": "Brutal Swing",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 60,
+    "isSpread": true,
+    "isContact": true,
+    "description": "No additional effect. Hits adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "bugbite",
+    "name": "Bug Bite",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "User steals and eats the target's Berry.",
+    "accuracy": 100
+  },
+  {
+    "id": "bugbuzz",
+    "name": "Bug Buzz",
+    "type": "Bug",
+    "category": "Special",
+    "basePower": 90,
+    "isSound": true,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "bulkup",
+    "name": "Bulk Up",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Attack and Defense by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "bulldoze",
+    "name": "Bulldoze",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 60,
+    "isSpread": true,
+    "description": "100% chance lower adjacent Pkmn Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "bulletpunch",
+    "name": "Bullet Punch",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "bulletseed",
+    "name": "Bullet Seed",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 25,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "burnup",
+    "name": "Burn Up",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 130,
+    "description": "User's Fire type becomes typeless; must be Fire.",
+    "accuracy": 100
+  },
+  {
+    "id": "burningjealousy",
+    "name": "Burning Jealousy",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 70,
+    "isSpread": true,
+    "description": "100% burns a target that had a stat rise this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "calmmind",
+    "name": "Calm Mind",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Sp. Atk and Sp. Def by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "ceaselessedge",
+    "name": "Ceaseless Edge",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "Sets a layer of Spikes on the opposing side.",
+    "accuracy": 90
+  },
+  {
+    "id": "charge",
+    "name": "Charge",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "+1 SpD, user's next Electric move 2x power.",
+    "accuracy": true
+  },
+  {
+    "id": "chargebeam",
+    "name": "Charge Beam",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 50,
+    "description": "70% chance to raise the user's Sp. Atk by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "charm",
+    "name": "Charm",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Attack by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "chillingwater",
+    "name": "Chilling Water",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 50,
+    "description": "100% chance to lower the target's Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "chillyreception",
+    "name": "Chilly Reception",
+    "type": "Ice",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Starts Snow. User switches out.",
+    "accuracy": true
+  },
+  {
+    "id": "circlethrow",
+    "name": "Circle Throw",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "Forces the target to switch to a random ally.",
+    "accuracy": 90
+  },
+  {
+    "id": "clangingscales",
+    "name": "Clanging Scales",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 110,
+    "isSpread": true,
+    "isSound": true,
+    "description": "Lowers the user's Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "clangoroussoul",
+    "name": "Clangorous Soul",
+    "type": "Dragon",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "User loses 33% of its max HP. +1 to all stats.",
+    "accuracy": true
+  },
+  {
+    "id": "clearsmog",
+    "name": "Clear Smog",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 50,
+    "description": "Resets all of the target's stat stages to 0.",
+    "accuracy": true
+  },
+  {
+    "id": "closecombat",
+    "name": "Close Combat",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lowers the user's Defense and Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "coaching",
+    "name": "Coaching",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises an ally's Attack and Defense by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "coil",
+    "name": "Coil",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises user's Attack, Defense, accuracy by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "comeuppance",
+    "name": "Comeuppance",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "If hit by an attack, returns 1.5x damage.",
+    "accuracy": 100
+  },
+  {
+    "id": "confuseray",
+    "name": "Confuse Ray",
+    "type": "Ghost",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Confuses the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "conversion",
+    "name": "Conversion",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Changes user's type to match its first move.",
+    "accuracy": true
+  },
+  {
+    "id": "conversion2",
+    "name": "Conversion 2",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Changes user's type to resist target's last move.",
+    "accuracy": true
+  },
+  {
+    "id": "copycat",
+    "name": "Copycat",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Uses the last move used in the battle.",
+    "accuracy": true
+  },
+  {
+    "id": "corrosivegas",
+    "name": "Corrosive Gas",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "isSpread": true,
+    "description": "Removes adjacent Pokemon's held items.",
+    "accuracy": 100
+  },
+  {
+    "id": "cosmicpower",
+    "name": "Cosmic Power",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Defense and Sp. Def by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "cottonguard",
+    "name": "Cotton Guard",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Defense by 3.",
+    "accuracy": true
+  },
+  {
+    "id": "cottonspore",
+    "name": "Cotton Spore",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "isSpread": true,
+    "description": "Lowers the target's Speed by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "counter",
+    "name": "Counter",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "If hit by physical attack, returns double damage.",
+    "accuracy": 100
+  },
+  {
+    "id": "courtchange",
+    "name": "Court Change",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Swaps user's field effects with the opposing side.",
+    "accuracy": 100
+  },
+  {
+    "id": "covet",
+    "name": "Covet",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "If the user has no item, it steals the target's.",
+    "accuracy": 100
+  },
+  {
+    "id": "crabhammer",
+    "name": "Crabhammer",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 95
+  },
+  {
+    "id": "crosschop",
+    "name": "Cross Chop",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 80
+  },
+  {
+    "id": "crosspoison",
+    "name": "Cross Poison",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "High critical hit ratio. 10% chance to poison.",
+    "accuracy": 100
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "20% chance to lower the target's Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "crushclaw",
+    "name": "Crush Claw",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "50% chance to lower the target's Defense by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "crushgrip",
+    "name": "Crush Grip",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the more HP the target has left.",
+    "accuracy": 100
+  },
+  {
+    "id": "curse",
+    "name": "Curse",
+    "type": "Ghost",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Curses if Ghost, else -1 Spe, +1 Atk, +1 Def.",
+    "accuracy": true
+  },
+  {
+    "id": "darkpulse",
+    "name": "Dark Pulse",
+    "type": "Dark",
+    "category": "Special",
+    "basePower": 80,
+    "description": "20% chance to make the target flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "darkestlariat",
+    "name": "Darkest Lariat",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "ignoresDefStages": true,
+    "description": "Ignores the target's stat stage changes.",
+    "accuracy": 100
+  },
+  {
+    "id": "dazzlinggleam",
+    "name": "Dazzling Gleam",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 80,
+    "isSpread": true,
+    "description": "No additional effect. Hits adjacent foes.",
+    "accuracy": 100
+  },
+  {
+    "id": "decorate",
+    "name": "Decorate",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the target's Attack and Sp. Atk by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "defog",
+    "name": "Defog",
+    "type": "Flying",
+    "category": "Status",
+    "basePower": 0,
+    "description": "-1 evasion; ends user and target hazards/terrain.",
+    "accuracy": true
+  },
+  {
+    "id": "destinybond",
+    "name": "Destiny Bond",
+    "type": "Ghost",
+    "category": "Status",
+    "basePower": 0,
+    "description": "If an opponent knocks out the user, it also faints.",
+    "accuracy": true
+  },
+  {
+    "id": "detect",
+    "name": "Detect",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "Prevents moves from affecting the user this turn.",
+    "accuracy": true
+  },
+  {
+    "id": "dig",
+    "name": "Dig",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "Digs underground turn 1, strikes turn 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "direclaw",
+    "name": "Dire Claw",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "30% chance to sleep, poison, or paralyze target.",
+    "accuracy": 100
+  },
+  {
+    "id": "disable",
+    "name": "Disable",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 4 turns, disables the target's last move used.",
+    "accuracy": 100
+  },
+  {
+    "id": "discharge",
+    "name": "Discharge",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 80,
+    "isSpread": true,
+    "description": "30% chance to paralyze adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "dive",
+    "name": "Dive",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "Dives underwater turn 1, strikes turn 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "doodle",
+    "name": "Doodle",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User and ally's Abilities become target's Ability.",
+    "accuracy": 100
+  },
+  {
+    "id": "doublehit",
+    "name": "Double Hit",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 35,
+    "isContact": true,
+    "hits": 2,
+    "description": "Hits 2 times in one turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "doubleshock",
+    "name": "Double Shock",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "User's Electric type: typeless; must be Electric.",
+    "accuracy": 100
+  },
+  {
+    "id": "doubleteam",
+    "name": "Double Team",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's evasiveness by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "doubleedge",
+    "name": "Double-Edge",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil.",
+    "accuracy": 100
+  },
+  {
+    "id": "dracometeor",
+    "name": "Draco Meteor",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 130,
+    "description": "Lowers the user's Sp. Atk by 2.",
+    "accuracy": 90
+  },
+  {
+    "id": "dragoncheer",
+    "name": "Dragon Cheer",
+    "type": "Dragon",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Ally: Crit ratio +1, or +2 if ally is Dragon type.",
+    "accuracy": true
+  },
+  {
+    "id": "dragonclaw",
+    "name": "Dragon Claw",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "dragondance",
+    "name": "Dragon Dance",
+    "type": "Dragon",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Attack and Speed by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "dragondarts",
+    "name": "Dragon Darts",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 50,
+    "hits": 4,
+    "description": "Hits twice. Doubles: Tries to hit each foe once.",
+    "accuracy": 100
+  },
+  {
+    "id": "dragonenergy",
+    "name": "Dragon Energy",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 150,
+    "isSpread": true,
+    "description": "Less power as user's HP decreases. Hits foe(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "dragonpulse",
+    "name": "Dragon Pulse",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 85,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "dragonrush",
+    "name": "Dragon Rush",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "20% chance to make the target flinch.",
+    "accuracy": 75
+  },
+  {
+    "id": "dragontail",
+    "name": "Dragon Tail",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "Forces the target to switch to a random ally.",
+    "accuracy": 90
+  },
+  {
+    "id": "drainpunch",
+    "name": "Drain Punch",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "drainingkiss",
+    "name": "Draining Kiss",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 50,
+    "isContact": true,
+    "description": "User recovers 75% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "drillpeck",
+    "name": "Drill Peck",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "drillrun",
+    "name": "Drill Run",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 95
+  },
+  {
+    "id": "drumbeating",
+    "name": "Drum Beating",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 80,
+    "description": "100% chance to lower the target's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "dualwingbeat",
+    "name": "Dual Wingbeat",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "hits": 2,
+    "description": "Hits 2 times in one turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "dynamicpunch",
+    "name": "Dynamic Punch",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "100% chance to confuse the target.",
+    "accuracy": 50
+  },
+  {
+    "id": "earthpower",
+    "name": "Earth Power",
+    "type": "Ground",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "earthquake",
+    "name": "Earthquake",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 100,
+    "isSpread": true,
+    "description": "Hits adjacent Pokemon. Double damage on Dig.",
+    "accuracy": 100
+  },
+  {
+    "id": "eerieimpulse",
+    "name": "Eerie Impulse",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Sp. Atk by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "eeriespell",
+    "name": "Eerie Spell",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 80,
+    "isSound": true,
+    "description": "Removes 3 PP from the target's last move.",
+    "accuracy": 100
+  },
+  {
+    "id": "electricterrain",
+    "name": "Electric Terrain",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "5 turns. Grounded: +Electric power, can't sleep.",
+    "accuracy": true
+  },
+  {
+    "id": "electrify",
+    "name": "Electrify",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target's next move becomes Electric-type.",
+    "accuracy": true
+  },
+  {
+    "id": "electroball",
+    "name": "Electro Ball",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 0,
+    "description": "More power the faster the user is than the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "electroshot",
+    "name": "Electro Shot",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 130,
+    "description": "Raises Sp. Atk by 1, hits turn 2. Rain: no charge.",
+    "accuracy": 100
+  },
+  {
+    "id": "electroweb",
+    "name": "Electroweb",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 55,
+    "isSpread": true,
+    "description": "100% chance to lower the foe(s) Speed by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "encore",
+    "name": "Encore",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Target repeats its last move for its next 3 turns.",
+    "accuracy": 100
+  },
+  {
+    "id": "endeavor",
+    "name": "Endeavor",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "Lowers the target's HP to the user's HP.",
+    "accuracy": 100
+  },
+  {
+    "id": "endure",
+    "name": "Endure",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "User survives attacks this turn with at least 1 HP.",
+    "accuracy": true
+  },
+  {
+    "id": "energyball",
+    "name": "Energy Ball",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "entrainment",
+    "name": "Entrainment",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target's Ability changes to match the user's.",
+    "accuracy": 100
+  },
+  {
+    "id": "eruption",
+    "name": "Eruption",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 150,
+    "isSpread": true,
+    "description": "Less power as user's HP decreases. Hits foe(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "expandingforce",
+    "name": "Expanding Force",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 80,
+    "description": "User on Psychic Terrain: 1.5x power, hits foes.",
+    "accuracy": 100
+  },
+  {
+    "id": "explosion",
+    "name": "Explosion",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 250,
+    "isSpread": true,
+    "description": "Hits adjacent Pokemon. The user faints.",
+    "accuracy": 100
+  },
+  {
+    "id": "extrasensory",
+    "name": "Extrasensory",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 80,
+    "description": "10% chance to make the target flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "extremespeed",
+    "name": "Extreme Speed",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "priority": 2,
+    "description": "Nearly always goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "facade",
+    "name": "Facade",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "Power doubles if user is burn/poison/paralyzed.",
+    "accuracy": 100
+  },
+  {
+    "id": "fairylock",
+    "name": "Fairy Lock",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Prevents all Pokemon from switching next turn.",
+    "accuracy": true
+  },
+  {
+    "id": "fakeout",
+    "name": "Fake Out",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 3,
+    "description": "Hits first. First turn out only. 100% flinch chance.",
+    "accuracy": 100
+  },
+  {
+    "id": "faketears",
+    "name": "Fake Tears",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Sp. Def by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "featherdance",
+    "name": "Feather Dance",
+    "type": "Flying",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Attack by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "feint",
+    "name": "Feint",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 30,
+    "priority": 2,
+    "description": "Nullifies Detect, Protect, and Quick/Wide Guard.",
+    "accuracy": 100
+  },
+  {
+    "id": "fellstinger",
+    "name": "Fell Stinger",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "Raises user's Attack by 3 if this KOes the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "ficklebeam",
+    "name": "Fickle Beam",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 80,
+    "description": "Has a 30% chance this move's power is doubled.",
+    "accuracy": 100
+  },
+  {
+    "id": "fierydance",
+    "name": "Fiery Dance",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 80,
+    "description": "50% chance to raise the user's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "finalgambit",
+    "name": "Final Gambit",
+    "type": "Fighting",
+    "category": "Special",
+    "basePower": 0,
+    "description": "Does damage equal to the user's HP. User faints.",
+    "accuracy": 100
+  },
+  {
+    "id": "fireblast",
+    "name": "Fire Blast",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 110,
+    "description": "10% chance to burn the target.",
+    "accuracy": 85
+  },
+  {
+    "id": "firefang",
+    "name": "Fire Fang",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "10% chance to burn. 10% chance to flinch.",
+    "accuracy": 95
+  },
+  {
+    "id": "firelash",
+    "name": "Fire Lash",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "100% chance to lower the target's Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "firepunch",
+    "name": "Fire Punch",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "10% chance to burn the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "firespin",
+    "name": "Fire Spin",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 35,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 85
+  },
+  {
+    "id": "firstimpression",
+    "name": "First Impression",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "priority": 2,
+    "description": "Nearly always goes first. First turn out only.",
+    "accuracy": 100
+  },
+  {
+    "id": "fissure",
+    "name": "Fissure",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 0,
+    "description": "OHKOs the target. Fails if user is a lower level.",
+    "accuracy": 30
+  },
+  {
+    "id": "flail",
+    "name": "Flail",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the less HP the user has left.",
+    "accuracy": 100
+  },
+  {
+    "id": "flamecharge",
+    "name": "Flame Charge",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "100% chance to raise the user's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to burn the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "flareblitz",
+    "name": "Flare Blitz",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil. 10% chance to burn. Thaws user.",
+    "accuracy": 100
+  },
+  {
+    "id": "flashcannon",
+    "name": "Flash Cannon",
+    "type": "Steel",
+    "category": "Special",
+    "basePower": 80,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "flatter",
+    "name": "Flatter",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the target's Sp. Atk by 1 and confuses it.",
+    "accuracy": 100
+  },
+  {
+    "id": "fling",
+    "name": "Fling",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 0,
+    "description": "Flings the user's item at the target. Power varies.",
+    "accuracy": 100
+  },
+  {
+    "id": "flipturn",
+    "name": "Flip Turn",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "User switches out after damaging the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "flowertrick",
+    "name": "Flower Trick",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 70,
+    "willCrit": true,
+    "description": "Always results in a critical hit; no accuracy check.",
+    "accuracy": true
+  },
+  {
+    "id": "fly",
+    "name": "Fly",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "Flies up on first turn, then strikes the next turn.",
+    "accuracy": 95
+  },
+  {
+    "id": "flyingpress",
+    "name": "Flying Press",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "Combines Flying in its type effectiveness.",
+    "accuracy": 95
+  },
+  {
+    "id": "focusblast",
+    "name": "Focus Blast",
+    "type": "Fighting",
+    "category": "Special",
+    "basePower": 120,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 70
+  },
+  {
+    "id": "focusenergy",
+    "name": "Focus Energy",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's critical hit ratio by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "focuspunch",
+    "name": "Focus Punch",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 150,
+    "isContact": true,
+    "description": "Fails if the user takes damage before it hits.",
+    "accuracy": 100
+  },
+  {
+    "id": "followme",
+    "name": "Follow Me",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 2,
+    "description": "The foes' moves target the user on the turn used.",
+    "accuracy": true
+  },
+  {
+    "id": "forestscurse",
+    "name": "Forest's Curse",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Adds Grass to the target's type(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "foulplay",
+    "name": "Foul Play",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 95,
+    "isContact": true,
+    "description": "Uses target's Attack stat in damage calculation.",
+    "accuracy": 100
+  },
+  {
+    "id": "freezedry",
+    "name": "Freeze-Dry",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 70,
+    "description": "Super effective on Water.",
+    "accuracy": 100
+  },
+  {
+    "id": "frenzyplant",
+    "name": "Frenzy Plant",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 150,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "frostbreath",
+    "name": "Frost Breath",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 60,
+    "willCrit": true,
+    "description": "Always results in a critical hit.",
+    "accuracy": 100
+  },
+  {
+    "id": "futuresight",
+    "name": "Future Sight",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 120,
+    "description": "Hits two turns after being used.",
+    "accuracy": 100
+  },
+  {
+    "id": "gastroacid",
+    "name": "Gastro Acid",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Nullifies the target's Ability.",
+    "accuracy": 100
+  },
+  {
+    "id": "gigadrain",
+    "name": "Giga Drain",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 75,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "gigaimpact",
+    "name": "Giga Impact",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 150,
+    "isContact": true,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "gigatonhammer",
+    "name": "Gigaton Hammer",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 160,
+    "description": "Cannot be selected the turn after it's used.",
+    "accuracy": 100
+  },
+  {
+    "id": "glaiverush",
+    "name": "Glaive Rush",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "User takes sure-hit 2x damage until its next turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "glare",
+    "name": "Glare",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Paralyzes the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "grassknot",
+    "name": "Grass Knot",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the heavier the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "grassyglide",
+    "name": "Grassy Glide",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 55,
+    "isContact": true,
+    "description": "User on Grassy Terrain: +1 priority.",
+    "accuracy": 100
+  },
+  {
+    "id": "grassyterrain",
+    "name": "Grassy Terrain",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "5 turns. Grounded: +Grass power, +1/16 max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "gravapple",
+    "name": "Grav Apple",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 90,
+    "description": "Target: 100% -1 Def. During Gravity: 1.5x power.",
+    "accuracy": 100
+  },
+  {
+    "id": "gravity",
+    "name": "Gravity",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "5 turns: no Ground immunities, 1.67x accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "growth",
+    "name": "Growth",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises user's Attack and Sp. Atk by 1; 2 in Sun.",
+    "accuracy": true
+  },
+  {
+    "id": "guardsplit",
+    "name": "Guard Split",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Averages Defense and Sp. Def stats with target.",
+    "accuracy": true
+  },
+  {
+    "id": "guardswap",
+    "name": "Guard Swap",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Swaps Defense and Sp. Def changes with target.",
+    "accuracy": true
+  },
+  {
+    "id": "guillotine",
+    "name": "Guillotine",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "OHKOs the target. Fails if user is a lower level.",
+    "accuracy": 30
+  },
+  {
+    "id": "gunkshot",
+    "name": "Gunk Shot",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 120,
+    "description": "30% chance to poison the target.",
+    "accuracy": 80
+  },
+  {
+    "id": "gyroball",
+    "name": "Gyro Ball",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the slower the user than the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "hammerarm",
+    "name": "Hammer Arm",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "Lowers the user's Speed by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "hardpress",
+    "name": "Hard Press",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the more HP the target has left.",
+    "accuracy": 100
+  },
+  {
+    "id": "haze",
+    "name": "Haze",
+    "type": "Ice",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Eliminates all stat changes.",
+    "accuracy": true
+  },
+  {
+    "id": "headsmash",
+    "name": "Head Smash",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 150,
+    "isContact": true,
+    "description": "Has 1/2 recoil.",
+    "accuracy": 80
+  },
+  {
+    "id": "headlongrush",
+    "name": "Headlong Rush",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lowers the user's Defense and Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "healbell",
+    "name": "Heal Bell",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Cures the user's party of all status conditions.",
+    "accuracy": true
+  },
+  {
+    "id": "healpulse",
+    "name": "Heal Pulse",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the target by 50% of its max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "healingwish",
+    "name": "Healing Wish",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User faints. Next hurt Pokemon is fully healed.",
+    "accuracy": true
+  },
+  {
+    "id": "heatcrash",
+    "name": "Heat Crash",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the heavier the user than the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "heatwave",
+    "name": "Heat Wave",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 95,
+    "isSpread": true,
+    "description": "10% chance to burn the foe(s).",
+    "accuracy": 90
+  },
+  {
+    "id": "heavyslam",
+    "name": "Heavy Slam",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the heavier the user than the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "helpinghand",
+    "name": "Helping Hand",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 5,
+    "description": "One adjacent ally's move power is 1.5x this turn.",
+    "accuracy": true
+  },
+  {
+    "id": "hex",
+    "name": "Hex",
+    "type": "Ghost",
+    "category": "Special",
+    "basePower": 65,
+    "description": "Power doubles if the target has a status ailment.",
+    "accuracy": 100
+  },
+  {
+    "id": "highhorsepower",
+    "name": "High Horsepower",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 95,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 95
+  },
+  {
+    "id": "highjumpkick",
+    "name": "High Jump Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 130,
+    "isContact": true,
+    "description": "User is hurt by 50% of its max HP if it misses.",
+    "accuracy": 90
+  },
+  {
+    "id": "horndrill",
+    "name": "Horn Drill",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "OHKOs the target. Fails if user is a lower level.",
+    "accuracy": 30
+  },
+  {
+    "id": "hornleech",
+    "name": "Horn Leech",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "howl",
+    "name": "Howl",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Raises the user's and ally's Attack by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "hurricane",
+    "name": "Hurricane",
+    "type": "Flying",
+    "category": "Special",
+    "basePower": 110,
+    "description": "30% chance to confuse target. Can't miss in rain.",
+    "accuracy": 70
+  },
+  {
+    "id": "hydrocannon",
+    "name": "Hydro Cannon",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 150,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "hydropump",
+    "name": "Hydro Pump",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 110,
+    "description": "No additional effect.",
+    "accuracy": 80
+  },
+  {
+    "id": "hyperbeam",
+    "name": "Hyper Beam",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 150,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "hypervoice",
+    "name": "Hyper Voice",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 90,
+    "isSpread": true,
+    "isSound": true,
+    "description": "No additional effect. Hits adjacent foes.",
+    "accuracy": 100
+  },
+  {
+    "id": "hypnosis",
+    "name": "Hypnosis",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Causes the target to fall asleep.",
+    "accuracy": 60
+  },
+  {
+    "id": "icebeam",
+    "name": "Ice Beam",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to freeze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "icefang",
+    "name": "Ice Fang",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "10% chance to freeze. 10% chance to flinch.",
+    "accuracy": 95
+  },
+  {
+    "id": "icehammer",
+    "name": "Ice Hammer",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "Lowers the user's Speed by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "icepunch",
+    "name": "Ice Punch",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "10% chance to freeze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "iceshard",
+    "name": "Ice Shard",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 40,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "icespinner",
+    "name": "Ice Spinner",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "Ends the effects of terrain.",
+    "accuracy": 100
+  },
+  {
+    "id": "iciclecrash",
+    "name": "Icicle Crash",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 85,
+    "description": "30% chance to make the target flinch.",
+    "accuracy": 90
+  },
+  {
+    "id": "iciclespear",
+    "name": "Icicle Spear",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 25,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "icywind",
+    "name": "Icy Wind",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 55,
+    "isSpread": true,
+    "description": "100% chance to lower the foe(s) Speed by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "imprison",
+    "name": "Imprison",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "No foe can use any move known by the user.",
+    "accuracy": true
+  },
+  {
+    "id": "infernalparade",
+    "name": "Infernal Parade",
+    "type": "Ghost",
+    "category": "Special",
+    "basePower": 65,
+    "description": "30% burn. 2x power if target is already statused.",
+    "accuracy": 100
+  },
+  {
+    "id": "inferno",
+    "name": "Inferno",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 100,
+    "description": "100% chance to burn the target.",
+    "accuracy": 50
+  },
+  {
+    "id": "infestation",
+    "name": "Infestation",
+    "type": "Bug",
+    "category": "Special",
+    "basePower": 20,
+    "isContact": true,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 100
+  },
+  {
+    "id": "ingrain",
+    "name": "Ingrain",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Traps/grounds user; heals 1/16 max HP per turn.",
+    "accuracy": true
+  },
+  {
+    "id": "instruct",
+    "name": "Instruct",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target immediately uses its last used move.",
+    "accuracy": true
+  },
+  {
+    "id": "irondefense",
+    "name": "Iron Defense",
+    "type": "Steel",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Defense by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "ironhead",
+    "name": "Iron Head",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "20% chance to make the target flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "irontail",
+    "name": "Iron Tail",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "30% chance to lower the target's Defense by 1.",
+    "accuracy": 75
+  },
+  {
+    "id": "jawlock",
+    "name": "Jaw Lock",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "Prevents both user and target from switching out.",
+    "accuracy": 100
+  },
+  {
+    "id": "jetpunch",
+    "name": "Jet Punch",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "kingsshield",
+    "name": "King's Shield",
+    "type": "Steel",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "User is protected from most attacks. Lowers the attacker's Attack by 1 if it contacts.",
+    "accuracy": true
+  },
+  {
+    "id": "knockoff",
+    "name": "Knock Off",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "1.5x damage if foe holds an item. Removes item.",
+    "accuracy": 100
+  },
+  {
+    "id": "kowtowcleave",
+    "name": "Kowtow Cleave",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "This move does not check accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "lashout",
+    "name": "Lash Out",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "2x power if the user had a stat lowered this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "lastresort",
+    "name": "Last Resort",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 140,
+    "isContact": true,
+    "description": "Fails unless each known move has been used.",
+    "accuracy": 100
+  },
+  {
+    "id": "lastrespects",
+    "name": "Last Respects",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 50,
+    "description": "+50 power for each time a party member fainted.",
+    "accuracy": 100
+  },
+  {
+    "id": "lavaplume",
+    "name": "Lava Plume",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 80,
+    "isSpread": true,
+    "description": "30% chance to burn adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "leafblade",
+    "name": "Leaf Blade",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "leafstorm",
+    "name": "Leaf Storm",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 130,
+    "description": "Lowers the user's Sp. Atk by 2.",
+    "accuracy": 90
+  },
+  {
+    "id": "leechlife",
+    "name": "Leech Life",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "leechseed",
+    "name": "Leech Seed",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "1/8 of target's HP is restored to user every turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "lifedew",
+    "name": "Life Dew",
+    "type": "Water",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user and its allies by 1/4 their max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "lightofruin",
+    "name": "Light of Ruin",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 140,
+    "description": "User takes 50% recoil damage.",
+    "accuracy": 90
+  },
+  {
+    "id": "lightscreen",
+    "name": "Light Screen",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, special damage to allies is halved.",
+    "accuracy": true
+  },
+  {
+    "id": "liquidation",
+    "name": "Liquidation",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "20% chance to lower the target's Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "lockon",
+    "name": "Lock-On",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User's next move will not miss the target.",
+    "accuracy": true
+  },
+  {
+    "id": "lowkick",
+    "name": "Low Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the heavier the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "lowsweep",
+    "name": "Low Sweep",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "100% chance to lower the target's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "luminacrash",
+    "name": "Lumina Crash",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 80,
+    "description": "100% chance to lower the target's Sp. Def by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "lunge",
+    "name": "Lunge",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "100% chance to lower the target's Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "lusterpurge",
+    "name": "Luster Purge",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 95,
+    "description": "50% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "machpunch",
+    "name": "Mach Punch",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "magicpowder",
+    "name": "Magic Powder",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Changes the target's type to Psychic.",
+    "accuracy": 100
+  },
+  {
+    "id": "magicroom",
+    "name": "Magic Room",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, all held items have no effect.",
+    "accuracy": true
+  },
+  {
+    "id": "magmastorm",
+    "name": "Magma Storm",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 100,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 75
+  },
+  {
+    "id": "magnetrise",
+    "name": "Magnet Rise",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, the user has immunity to Ground.",
+    "accuracy": true
+  },
+  {
+    "id": "magneticflux",
+    "name": "Magnetic Flux",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises Def, Sp. Def of allies with Plus/Minus by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "makeitrain",
+    "name": "Make It Rain",
+    "type": "Steel",
+    "category": "Special",
+    "basePower": 120,
+    "isSpread": true,
+    "description": "Lowers the user's Sp. Atk by 2. Hits foe(s).",
+    "accuracy": 95
+  },
+  {
+    "id": "matchagotcha",
+    "name": "Matcha Gotcha",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 80,
+    "isSpread": true,
+    "description": "20% burn. Recovers 50% dmg dealt. Thaws foe(s).",
+    "accuracy": 90
+  },
+  {
+    "id": "meanlook",
+    "name": "Mean Look",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Prevents the target from switching out.",
+    "accuracy": true
+  },
+  {
+    "id": "megakick",
+    "name": "Mega Kick",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 75
+  },
+  {
+    "id": "megahorn",
+    "name": "Megahorn",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 85
+  },
+  {
+    "id": "memento",
+    "name": "Memento",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers target's Attack, Sp. Atk by 2. User faints.",
+    "accuracy": 100
+  },
+  {
+    "id": "metalburst",
+    "name": "Metal Burst",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 0,
+    "description": "If hit by an attack, returns 1.5x damage.",
+    "accuracy": 100
+  },
+  {
+    "id": "metalsound",
+    "name": "Metal Sound",
+    "type": "Steel",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Lowers the target's Sp. Def by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "meteorassault",
+    "name": "Meteor Assault",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 170,
+    "description": "User cannot move next turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "meteorbeam",
+    "name": "Meteor Beam",
+    "type": "Rock",
+    "category": "Special",
+    "basePower": 120,
+    "description": "Raises user's Sp. Atk by 1 on turn 1. Hits turn 2.",
+    "accuracy": 90
+  },
+  {
+    "id": "meteormash",
+    "name": "Meteor Mash",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "20% chance to raise the user's Attack by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "milkdrink",
+    "name": "Milk Drink",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by 50% of its max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "minimize",
+    "name": "Minimize",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's evasiveness by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "mirrorcoat",
+    "name": "Mirror Coat",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 0,
+    "description": "If hit by special attack, returns double damage.",
+    "accuracy": 100
+  },
+  {
+    "id": "mistball",
+    "name": "Mist Ball",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 95,
+    "description": "50% chance to lower the target's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "mistyexplosion",
+    "name": "Misty Explosion",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 100,
+    "isSpread": true,
+    "description": "User faints. User on Misty Terrain: 1.5x power.",
+    "accuracy": 100
+  },
+  {
+    "id": "mistyterrain",
+    "name": "Misty Terrain",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "5 turns. Can't status,-Dragon power vs grounded.",
+    "accuracy": true
+  },
+  {
+    "id": "moonblast",
+    "name": "Moonblast",
+    "type": "Fairy",
+    "category": "Special",
+    "basePower": 95,
+    "description": "10% chance to lower the target's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "moonlight",
+    "name": "Moonlight",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by a weather-dependent amount.",
+    "accuracy": true
+  },
+  {
+    "id": "morningsun",
+    "name": "Morning Sun",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by a weather-dependent amount.",
+    "accuracy": true
+  },
+  {
+    "id": "mortalspin",
+    "name": "Mortal Spin",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 30,
+    "isSpread": true,
+    "isContact": true,
+    "description": "Poisons foes, frees user from hazards/bind/leech.",
+    "accuracy": 100
+  },
+  {
+    "id": "mountaingale",
+    "name": "Mountain Gale",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 120,
+    "description": "30% chance to make the target flinch.",
+    "accuracy": 85
+  },
+  {
+    "id": "mudshot",
+    "name": "Mud Shot",
+    "type": "Ground",
+    "category": "Special",
+    "basePower": 55,
+    "description": "100% chance to lower the target's Speed by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "mudslap",
+    "name": "Mud-Slap",
+    "type": "Ground",
+    "category": "Special",
+    "basePower": 20,
+    "description": "100% chance to lower the target's accuracy by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "muddywater",
+    "name": "Muddy Water",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 90,
+    "isSpread": true,
+    "description": "30% chance to lower the foe(s) accuracy by 1.",
+    "accuracy": 85
+  },
+  {
+    "id": "mysticalfire",
+    "name": "Mystical Fire",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 75,
+    "description": "100% chance to lower the target's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "nastyplot",
+    "name": "Nasty Plot",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Sp. Atk by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "nightdaze",
+    "name": "Night Daze",
+    "type": "Dark",
+    "category": "Special",
+    "basePower": 90,
+    "description": "40% chance to lower the target's accuracy by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "nightshade",
+    "name": "Night Shade",
+    "type": "Ghost",
+    "category": "Special",
+    "basePower": 0,
+    "description": "Does damage equal to the user's level.",
+    "accuracy": 100
+  },
+  {
+    "id": "nightslash",
+    "name": "Night Slash",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "noretreat",
+    "name": "No Retreat",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises all stats by 1 (not acc/eva). Traps user.",
+    "accuracy": true
+  },
+  {
+    "id": "nobleroar",
+    "name": "Noble Roar",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Lowers the target's Attack and Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "nuzzle",
+    "name": "Nuzzle",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 20,
+    "isContact": true,
+    "description": "100% chance to paralyze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "octolock",
+    "name": "Octolock",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Traps target, lowers Def and SpD by 1 each turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "orderup",
+    "name": "Order Up",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 80,
+    "description": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe.",
+    "accuracy": 100
+  },
+  {
+    "id": "outrage",
+    "name": "Outrage",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lasts 2-3 turns. Confuses the user afterwards.",
+    "accuracy": 100
+  },
+  {
+    "id": "overdrive",
+    "name": "Overdrive",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 80,
+    "isSpread": true,
+    "isSound": true,
+    "description": "No additional effect. Hits foe(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "overheat",
+    "name": "Overheat",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 130,
+    "description": "Lowers the user's Sp. Atk by 2.",
+    "accuracy": 90
+  },
+  {
+    "id": "painsplit",
+    "name": "Pain Split",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Shares HP of user and target equally.",
+    "accuracy": true
+  },
+  {
+    "id": "paraboliccharge",
+    "name": "Parabolic Charge",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 65,
+    "isSpread": true,
+    "description": "User recovers 50% of the damage dealt.",
+    "accuracy": 100
+  },
+  {
+    "id": "partingshot",
+    "name": "Parting Shot",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Lowers target's Atk, Sp. Atk by 1. User switches.",
+    "accuracy": 100
+  },
+  {
+    "id": "payback",
+    "name": "Payback",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "Power doubles if the user moves after the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "perishsong",
+    "name": "Perish Song",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "All active Pokemon will faint in 3 turns.",
+    "accuracy": true
+  },
+  {
+    "id": "petalblizzard",
+    "name": "Petal Blizzard",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 90,
+    "isSpread": true,
+    "description": "No additional effect. Hits adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "petaldance",
+    "name": "Petal Dance",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lasts 2-3 turns. Confuses the user afterwards.",
+    "accuracy": 100
+  },
+  {
+    "id": "phantomforce",
+    "name": "Phantom Force",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "Disappears turn 1. Hits turn 2. Breaks protection.",
+    "accuracy": 100
+  },
+  {
+    "id": "pinmissile",
+    "name": "Pin Missile",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 25,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 95
+  },
+  {
+    "id": "playrough",
+    "name": "Play Rough",
+    "type": "Fairy",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "10% chance to lower the target's Attack by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "pluck",
+    "name": "Pluck",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "User steals and eats the target's Berry.",
+    "accuracy": 100
+  },
+  {
+    "id": "poisonfang",
+    "name": "Poison Fang",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "50% chance to badly poison the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "poisonjab",
+    "name": "Poison Jab",
+    "type": "Poison",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "30% chance to poison the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "poisonpowder",
+    "name": "Poison Powder",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Poisons the target.",
+    "accuracy": 75
+  },
+  {
+    "id": "pollenpuff",
+    "name": "Pollen Puff",
+    "type": "Bug",
+    "category": "Special",
+    "basePower": 90,
+    "description": "If the target is an ally, heals 50% of its max HP.",
+    "accuracy": 100
+  },
+  {
+    "id": "poltergeist",
+    "name": "Poltergeist",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 110,
+    "description": "Fails if the target has no held item.",
+    "accuracy": 90
+  },
+  {
+    "id": "populationbomb",
+    "name": "Population Bomb",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 20,
+    "isContact": true,
+    "hits": 10,
+    "description": "Hits 10 times. Each hit can miss.",
+    "accuracy": 90
+  },
+  {
+    "id": "pounce",
+    "name": "Pounce",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "100% chance to lower the target's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "powergem",
+    "name": "Power Gem",
+    "type": "Rock",
+    "category": "Special",
+    "basePower": 80,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "powersplit",
+    "name": "Power Split",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Averages Attack and Sp. Atk stats with target.",
+    "accuracy": true
+  },
+  {
+    "id": "powerswap",
+    "name": "Power Swap",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Swaps Attack and Sp. Atk stat stages with target.",
+    "accuracy": true
+  },
+  {
+    "id": "powertrick",
+    "name": "Power Trick",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Switches user's Attack and Defense stats.",
+    "accuracy": true
+  },
+  {
+    "id": "powertrip",
+    "name": "Power Trip",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 20,
+    "isContact": true,
+    "description": " + 20 power for each of the user's stat boosts.",
+    "accuracy": 100
+  },
+  {
+    "id": "powerwhip",
+    "name": "Power Whip",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 85
+  },
+  {
+    "id": "protect",
+    "name": "Protect",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "Prevents moves from affecting the user this turn.",
+    "accuracy": true
+  },
+  {
+    "id": "psychup",
+    "name": "Psych Up",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Copies the target's current stat stages.",
+    "accuracy": true
+  },
+  {
+    "id": "psychic",
+    "name": "Psychic",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "psychicfangs",
+    "name": "Psychic Fangs",
+    "type": "Psychic",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "Destroys screens, unless the target is immune.",
+    "accuracy": 100
+  },
+  {
+    "id": "psychicnoise",
+    "name": "Psychic Noise",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 75,
+    "isSound": true,
+    "description": "For 2 turns, the target is prevented from healing.",
+    "accuracy": 100
+  },
+  {
+    "id": "psychicterrain",
+    "name": "Psychic Terrain",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "5 turns. Grounded: +Psychic power, priority-safe.",
+    "accuracy": true
+  },
+  {
+    "id": "psychocut",
+    "name": "Psycho Cut",
+    "type": "Psychic",
+    "category": "Physical",
+    "basePower": 70,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "psyshieldbash",
+    "name": "Psyshield Bash",
+    "type": "Psychic",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "100% chance to raise the user's Defense by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "psyshock",
+    "name": "Psyshock",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 80,
+    "defensiveStat": "def",
+    "description": "Damages target based on Defense, not Sp. Def.",
+    "accuracy": 100
+  },
+  {
+    "id": "pyroball",
+    "name": "Pyro Ball",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 120,
+    "description": "10% chance to burn the target. Thaws user.",
+    "accuracy": 90
+  },
+  {
+    "id": "quash",
+    "name": "Quash",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Forces the target to move last this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "quickattack",
+    "name": "Quick Attack",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "quickguard",
+    "name": "Quick Guard",
+    "type": "Fighting",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 3,
+    "description": "Protects allies from priority attacks this turn.",
+    "accuracy": true
+  },
+  {
+    "id": "quiverdance",
+    "name": "Quiver Dance",
+    "type": "Bug",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Sp. Atk, Sp. Def, Speed by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "ragefist",
+    "name": "Rage Fist",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "+50 power for each time user was hit. Max 6 hits.",
+    "accuracy": 100
+  },
+  {
+    "id": "ragepowder",
+    "name": "Rage Powder",
+    "type": "Bug",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 2,
+    "description": "The foes' moves target the user on the turn used.",
+    "accuracy": true
+  },
+  {
+    "id": "ragingbull",
+    "name": "Raging Bull",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "Destroys screens. Type depends on user's form.",
+    "accuracy": 100
+  },
+  {
+    "id": "ragingfury",
+    "name": "Raging Fury",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 120,
+    "description": "Lasts 2-3 turns. Confuses the user afterwards.",
+    "accuracy": 100
+  },
+  {
+    "id": "raindance",
+    "name": "Rain Dance",
+    "type": "Water",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, heavy rain powers Water moves.",
+    "accuracy": true
+  },
+  {
+    "id": "rapidspin",
+    "name": "Rapid Spin",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "Free user from hazards/bind/Leech Seed; +1 Spe.",
+    "accuracy": 100
+  },
+  {
+    "id": "razorshell",
+    "name": "Razor Shell",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "50% chance to lower the target's Defense by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "recover",
+    "name": "Recover",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by 50% of its max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "recycle",
+    "name": "Recycle",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Restores the item the user last used.",
+    "accuracy": true
+  },
+  {
+    "id": "reflect",
+    "name": "Reflect",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, physical damage to allies is halved.",
+    "accuracy": true
+  },
+  {
+    "id": "reflecttype",
+    "name": "Reflect Type",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User becomes the same type as the target.",
+    "accuracy": true
+  },
+  {
+    "id": "rest",
+    "name": "Rest",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User sleeps 2 turns and restores HP and status.",
+    "accuracy": true
+  },
+  {
+    "id": "reversal",
+    "name": "Reversal",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "More power the less HP the user has left.",
+    "accuracy": 100
+  },
+  {
+    "id": "revivalblessing",
+    "name": "Revival Blessing",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Revives a fainted Pokemon to 50% HP.",
+    "accuracy": true
+  },
+  {
+    "id": "risingvoltage",
+    "name": "Rising Voltage",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 70,
+    "description": "2x power if target is grounded in Electric Terrain.",
+    "accuracy": 100
+  },
+  {
+    "id": "roar",
+    "name": "Roar",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Forces the target to switch to a random ally.",
+    "accuracy": true
+  },
+  {
+    "id": "rockblast",
+    "name": "Rock Blast",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 25,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "rockpolish",
+    "name": "Rock Polish",
+    "type": "Rock",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Speed by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "rockslide",
+    "name": "Rock Slide",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 75,
+    "isSpread": true,
+    "description": "20% chance to make the foe(s) flinch.",
+    "accuracy": 95
+  },
+  {
+    "id": "rocktomb",
+    "name": "Rock Tomb",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 60,
+    "description": "100% chance to lower the target's Speed by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "rockwrecker",
+    "name": "Rock Wrecker",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 150,
+    "description": "User cannot move next turn.",
+    "accuracy": 90
+  },
+  {
+    "id": "roleplay",
+    "name": "Role Play",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User replaces its Ability with the target's.",
+    "accuracy": true
+  },
+  {
+    "id": "roost",
+    "name": "Roost",
+    "type": "Flying",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals 50% HP. Flying-type removed 'til turn ends.",
+    "accuracy": true
+  },
+  {
+    "id": "round",
+    "name": "Round",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 60,
+    "isSound": true,
+    "description": "Power doubles if others used Round this turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "sacredsword",
+    "name": "Sacred Sword",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "ignoresDefStages": true,
+    "description": "Ignores the target's stat stage changes.",
+    "accuracy": 100
+  },
+  {
+    "id": "safeguard",
+    "name": "Safeguard",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, protects user's party from status.",
+    "accuracy": true
+  },
+  {
+    "id": "saltcure",
+    "name": "Salt Cure",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 40,
+    "description": "Deals 1/8 max HP each turn; 1/4 on Steel, Water.",
+    "accuracy": 100
+  },
+  {
+    "id": "sandtomb",
+    "name": "Sand Tomb",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 35,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 85
+  },
+  {
+    "id": "sandstorm",
+    "name": "Sandstorm",
+    "type": "Rock",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, a sandstorm rages. Rock: 1.5x SpD.",
+    "accuracy": true
+  },
+  {
+    "id": "scald",
+    "name": "Scald",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 80,
+    "description": "30% chance to burn the target. Thaws target.",
+    "accuracy": 100
+  },
+  {
+    "id": "scaleshot",
+    "name": "Scale Shot",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 25,
+    "hits": 4,
+    "description": "Hits 2-5 times. User: -1 Def, +1 Spe after last hit.",
+    "accuracy": 90
+  },
+  {
+    "id": "scaryface",
+    "name": "Scary Face",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Speed by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "scorchingsands",
+    "name": "Scorching Sands",
+    "type": "Ground",
+    "category": "Special",
+    "basePower": 70,
+    "description": "30% chance to burn the target. Thaws target.",
+    "accuracy": 100
+  },
+  {
+    "id": "screech",
+    "name": "Screech",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Lowers the target's Defense by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "seedbomb",
+    "name": "Seed Bomb",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 80,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "seismictoss",
+    "name": "Seismic Toss",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "Does damage equal to the user's level.",
+    "accuracy": 100
+  },
+  {
+    "id": "selfdestruct",
+    "name": "Self-Destruct",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 200,
+    "isSpread": true,
+    "description": "Hits adjacent Pokemon. The user faints.",
+    "accuracy": 100
+  },
+  {
+    "id": "shadowball",
+    "name": "Shadow Ball",
+    "type": "Ghost",
+    "category": "Special",
+    "basePower": 80,
+    "description": "20% chance to lower the target's Sp. Def by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "shadowclaw",
+    "name": "Shadow Claw",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "shadowpunch",
+    "name": "Shadow Punch",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "This move does not check accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "shadowsneak",
+    "name": "Shadow Sneak",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 40,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "shedtail",
+    "name": "Shed Tail",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User takes 1/2 its max HP to pass a substitute.",
+    "accuracy": true
+  },
+  {
+    "id": "sheercold",
+    "name": "Sheer Cold",
+    "type": "Ice",
+    "category": "Special",
+    "basePower": 0,
+    "description": "OHKOs non-Ice targets. Fails if user's lower level.",
+    "accuracy": 30
+  },
+  {
+    "id": "shellsidearm",
+    "name": "Shell Side Arm",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 90,
+    "description": "20% psn. Physical+contact if it would be stronger.",
+    "accuracy": 100
+  },
+  {
+    "id": "shellsmash",
+    "name": "Shell Smash",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers Def, SpD by 1; raises Atk, SpA, Spe by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "shelter",
+    "name": "Shelter",
+    "type": "Steel",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Defense by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "shiftgear",
+    "name": "Shift Gear",
+    "type": "Steel",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Speed by 2 and Attack by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "simplebeam",
+    "name": "Simple Beam",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target's Ability becomes Simple.",
+    "accuracy": 100
+  },
+  {
+    "id": "sing",
+    "name": "Sing",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSound": true,
+    "description": "Causes the target to fall asleep.",
+    "accuracy": 55
+  },
+  {
+    "id": "skillswap",
+    "name": "Skill Swap",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The user and the target trade Abilities.",
+    "accuracy": true
+  },
+  {
+    "id": "skittersmack",
+    "name": "Skitter Smack",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "100% chance to lower target's Sp. Atk by 1.",
+    "accuracy": 90
+  },
+  {
+    "id": "skyattack",
+    "name": "Sky Attack",
+    "type": "Flying",
+    "category": "Physical",
+    "basePower": 140,
+    "description": "Charges, then hits turn 2. 30% flinch. High crit.",
+    "accuracy": 90
+  },
+  {
+    "id": "slackoff",
+    "name": "Slack Off",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by 50% of its max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "slash",
+    "name": "Slash",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "High critical hit ratio.",
+    "accuracy": 100
+  },
+  {
+    "id": "sleeppowder",
+    "name": "Sleep Powder",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Causes the target to fall asleep.",
+    "accuracy": 75
+  },
+  {
+    "id": "sleeptalk",
+    "name": "Sleep Talk",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User must be asleep. Uses another known move.",
+    "accuracy": true
+  },
+  {
+    "id": "sludgebomb",
+    "name": "Sludge Bomb",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 90,
+    "description": "30% chance to poison the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "sludgewave",
+    "name": "Sludge Wave",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 95,
+    "isSpread": true,
+    "description": "10% chance to poison adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "smackdown",
+    "name": "Smack Down",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 50,
+    "description": "Removes the target's Ground immunity.",
+    "accuracy": 100
+  },
+  {
+    "id": "smartstrike",
+    "name": "Smart Strike",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "This move does not check accuracy.",
+    "accuracy": true
+  },
+  {
+    "id": "snaptrap",
+    "name": "Snap Trap",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 35,
+    "isContact": true,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 100
+  },
+  {
+    "id": "snarl",
+    "name": "Snarl",
+    "type": "Dark",
+    "category": "Special",
+    "basePower": 55,
+    "isSpread": true,
+    "isSound": true,
+    "description": "100% chance to lower the foe(s) Sp. Atk by 1.",
+    "accuracy": 95
+  },
+  {
+    "id": "snipeshot",
+    "name": "Snipe Shot",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 85,
+    "description": "High critical hit ratio. Cannot be redirected.",
+    "accuracy": 100
+  },
+  {
+    "id": "snore",
+    "name": "Snore",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 50,
+    "isSound": true,
+    "description": "User must be asleep. 30% chance to flinch target.",
+    "accuracy": 100
+  },
+  {
+    "id": "snowscape",
+    "name": "Snowscape",
+    "type": "Ice",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, snow falls. Ice: 1.5x Def.",
+    "accuracy": true
+  },
+  {
+    "id": "soak",
+    "name": "Soak",
+    "type": "Water",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Changes the target's type to Water.",
+    "accuracy": 100
+  },
+  {
+    "id": "solarbeam",
+    "name": "Solar Beam",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 120,
+    "description": "Charges turn 1. Hits turn 2. No charge in sunlight.",
+    "accuracy": 100
+  },
+  {
+    "id": "solarblade",
+    "name": "Solar Blade",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 125,
+    "isContact": true,
+    "description": "Charges turn 1. Hits turn 2. No charge in sunlight.",
+    "accuracy": 100
+  },
+  {
+    "id": "sparklingaria",
+    "name": "Sparkling Aria",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 90,
+    "isSpread": true,
+    "isSound": true,
+    "description": "The target is cured of its burn.",
+    "accuracy": 100
+  },
+  {
+    "id": "speedswap",
+    "name": "Speed Swap",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Swaps Speed stat with target.",
+    "accuracy": true
+  },
+  {
+    "id": "spicyextract",
+    "name": "Spicy Extract",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises target's Atk by 2 and lowers its Def by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "spikes",
+    "name": "Spikes",
+    "type": "Ground",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Hurts grounded foes on switch-in. Max 3 layers.",
+    "accuracy": true
+  },
+  {
+    "id": "spikyshield",
+    "name": "Spiky Shield",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 4,
+    "description": "Protects from moves. Contact: loses 1/8 max HP.",
+    "accuracy": true
+  },
+  {
+    "id": "spiritbreak",
+    "name": "Spirit Break",
+    "type": "Fairy",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "100% chance to lower the target's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "spiritshackle",
+    "name": "Spirit Shackle",
+    "type": "Ghost",
+    "category": "Physical",
+    "basePower": 90,
+    "description": "Prevents the target from switching out.",
+    "accuracy": 100
+  },
+  {
+    "id": "spitup",
+    "name": "Spit Up",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 0,
+    "description": "More power with more uses of Stockpile.",
+    "accuracy": 100
+  },
+  {
+    "id": "spite",
+    "name": "Spite",
+    "type": "Ghost",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the PP of the target's last move by 4.",
+    "accuracy": 100
+  },
+  {
+    "id": "stealthrock",
+    "name": "Stealth Rock",
+    "type": "Rock",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Hurts foes on switch-in. Factors Rock weakness.",
+    "accuracy": true
+  },
+  {
+    "id": "steelbeam",
+    "name": "Steel Beam",
+    "type": "Steel",
+    "category": "Special",
+    "basePower": 140,
+    "description": "User loses 50% max HP.",
+    "accuracy": 95
+  },
+  {
+    "id": "steelroller",
+    "name": "Steel Roller",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 130,
+    "isContact": true,
+    "description": "Fails if there is no terrain active. Ends the terrain.",
+    "accuracy": 100
+  },
+  {
+    "id": "steelwing",
+    "name": "Steel Wing",
+    "type": "Steel",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "10% chance to raise the user's Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "stickyweb",
+    "name": "Sticky Web",
+    "type": "Bug",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers Speed of grounded foes by 1 on switch-in.",
+    "accuracy": true
+  },
+  {
+    "id": "stockpile",
+    "name": "Stockpile",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises user's Defense, Sp. Def by 1. Max 3 uses.",
+    "accuracy": true
+  },
+  {
+    "id": "stompingtantrum",
+    "name": "Stomping Tantrum",
+    "type": "Ground",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "Power doubles if the user's last move failed.",
+    "accuracy": 100
+  },
+  {
+    "id": "stoneaxe",
+    "name": "Stone Axe",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "Sets Stealth Rock on the target's side.",
+    "accuracy": 90
+  },
+  {
+    "id": "stoneedge",
+    "name": "Stone Edge",
+    "type": "Rock",
+    "category": "Physical",
+    "basePower": 100,
+    "description": "High critical hit ratio.",
+    "accuracy": 80
+  },
+  {
+    "id": "storedpower",
+    "name": "Stored Power",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 20,
+    "description": " + 20 power for each of the user's stat boosts.",
+    "accuracy": 100
+  },
+  {
+    "id": "stormthrow",
+    "name": "Storm Throw",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "willCrit": true,
+    "description": "This move always lands a critical hit.",
+    "accuracy": 100
+  },
+  {
+    "id": "strengthsap",
+    "name": "Strength Sap",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User heals HP=target's Atk stat. Lowers Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "stringshot",
+    "name": "String Shot",
+    "type": "Bug",
+    "category": "Status",
+    "basePower": 0,
+    "isSpread": true,
+    "description": "Lowers the foe(s) Speed by 2.",
+    "accuracy": 95
+  },
+  {
+    "id": "strugglebug",
+    "name": "Struggle Bug",
+    "type": "Bug",
+    "category": "Special",
+    "basePower": 50,
+    "isSpread": true,
+    "description": "100% chance to lower the foe(s) Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "stuffcheeks",
+    "name": "Stuff Cheeks",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Must hold Berry to use. User eats Berry, Def +2.",
+    "accuracy": true
+  },
+  {
+    "id": "stunspore",
+    "name": "Stun Spore",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Paralyzes the target.",
+    "accuracy": 75
+  },
+  {
+    "id": "substitute",
+    "name": "Substitute",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User takes 1/4 its max HP to put in a substitute.",
+    "accuracy": true
+  },
+  {
+    "id": "suckerpunch",
+    "name": "Sucker Punch",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "priority": 1,
+    "description": "Usually goes first. Fails if target is not attacking.",
+    "accuracy": 100
+  },
+  {
+    "id": "sunnyday",
+    "name": "Sunny Day",
+    "type": "Fire",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, intense sunlight powers Fire moves.",
+    "accuracy": true
+  },
+  {
+    "id": "superfang",
+    "name": "Super Fang",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "isContact": true,
+    "description": "Does damage equal to 1/2 target's current HP.",
+    "accuracy": 90
+  },
+  {
+    "id": "supercellslam",
+    "name": "Supercell Slam",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 100,
+    "isContact": true,
+    "description": "User is hurt by 50% of its max HP if it misses.",
+    "accuracy": 95
+  },
+  {
+    "id": "superpower",
+    "name": "Superpower",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lowers the user's Attack and Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "surf",
+    "name": "Surf",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 90,
+    "isSpread": true,
+    "description": "Hits adjacent Pokemon. Double damage on Dive.",
+    "accuracy": 100
+  },
+  {
+    "id": "swagger",
+    "name": "Swagger",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the target's Attack by 2 and confuses it.",
+    "accuracy": 85
+  },
+  {
+    "id": "swallow",
+    "name": "Swallow",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user based on uses of Stockpile.",
+    "accuracy": true
+  },
+  {
+    "id": "sweetkiss",
+    "name": "Sweet Kiss",
+    "type": "Fairy",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Causes the target to become confused.",
+    "accuracy": 75
+  },
+  {
+    "id": "sweetscent",
+    "name": "Sweet Scent",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSpread": true,
+    "description": "Lowers the foe(s) evasiveness by 2.",
+    "accuracy": 100
+  },
+  {
+    "id": "switcheroo",
+    "name": "Switcheroo",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User switches its held item with the target's.",
+    "accuracy": 100
+  },
+  {
+    "id": "swordsdance",
+    "name": "Swords Dance",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Raises the user's Attack by 2.",
+    "accuracy": true
+  },
+  {
+    "id": "synthesis",
+    "name": "Synthesis",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Heals the user by a weather-dependent amount.",
+    "accuracy": true
+  },
+  {
+    "id": "syrupbomb",
+    "name": "Syrup Bomb",
+    "type": "Grass",
+    "category": "Special",
+    "basePower": 60,
+    "description": "Target's Speed is lowered by 1 stage for 3 turns.",
+    "accuracy": 90
+  },
+  {
+    "id": "tailslap",
+    "name": "Tail Slap",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 25,
+    "isContact": true,
+    "hits": 4,
+    "description": "Hits 2-5 times in one turn.",
+    "accuracy": 85
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind",
+    "type": "Flying",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 4 turns, allies' Speed is doubled.",
+    "accuracy": true
+  },
+  {
+    "id": "taunt",
+    "name": "Taunt",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Target can't use status moves its next 3 turns.",
+    "accuracy": 100
+  },
+  {
+    "id": "tearfullook",
+    "name": "Tearful Look",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Attack and Sp. Atk by 1.",
+    "accuracy": true
+  },
+  {
+    "id": "teatime",
+    "name": "Teatime",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "All active Pokemon consume held Berries.",
+    "accuracy": true
+  },
+  {
+    "id": "teeterdance",
+    "name": "Teeter Dance",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "isSpread": true,
+    "description": "Confuses adjacent Pokemon.",
+    "accuracy": 100
+  },
+  {
+    "id": "temperflare",
+    "name": "Temper Flare",
+    "type": "Fire",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "Power doubles if the user's last move failed.",
+    "accuracy": 100
+  },
+  {
+    "id": "terrainpulse",
+    "name": "Terrain Pulse",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 50,
+    "description": "User on terrain: power doubles, type varies.",
+    "accuracy": 100
+  },
+  {
+    "id": "thief",
+    "name": "Thief",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 60,
+    "isContact": true,
+    "description": "If the user has no item, it steals the target's.",
+    "accuracy": 100
+  },
+  {
+    "id": "thrash",
+    "name": "Thrash",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Lasts 2-3 turns. Confuses the user afterwards.",
+    "accuracy": 100
+  },
+  {
+    "id": "throatchop",
+    "name": "Throat Chop",
+    "type": "Dark",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "For 2 turns, the target cannot use sound moves.",
+    "accuracy": 100
+  },
+  {
+    "id": "thunder",
+    "name": "Thunder",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 110,
+    "description": "30% chance to paralyze. Can't miss in rain.",
+    "accuracy": 70
+  },
+  {
+    "id": "thundercage",
+    "name": "Thunder Cage",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 80,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 90
+  },
+  {
+    "id": "thunderfang",
+    "name": "Thunder Fang",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "description": "10% chance to paralyze. 10% chance to flinch.",
+    "accuracy": 95
+  },
+  {
+    "id": "thunderpunch",
+    "name": "Thunder Punch",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 75,
+    "isContact": true,
+    "description": "10% chance to paralyze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "thunderwave",
+    "name": "Thunder Wave",
+    "type": "Electric",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Paralyzes the target.",
+    "accuracy": 90
+  },
+  {
+    "id": "thunderbolt",
+    "name": "Thunderbolt",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 90,
+    "description": "10% chance to paralyze the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "tickle",
+    "name": "Tickle",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Attack and Defense by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "tidyup",
+    "name": "Tidy Up",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User +1 Atk, Spe. Clears all substitutes/hazards.",
+    "accuracy": true
+  },
+  {
+    "id": "topsyturvy",
+    "name": "Topsy-Turvy",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Inverts the target's stat stages.",
+    "accuracy": true
+  },
+  {
+    "id": "torchsong",
+    "name": "Torch Song",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 80,
+    "isSound": true,
+    "description": "100% chance to raise the user's Sp. Atk by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "torment",
+    "name": "Torment",
+    "type": "Dark",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Target can't select the same move twice in a row.",
+    "accuracy": 100
+  },
+  {
+    "id": "toxic",
+    "name": "Toxic",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Badly poisons the target. Poison types can't miss.",
+    "accuracy": 90
+  },
+  {
+    "id": "toxicspikes",
+    "name": "Toxic Spikes",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Poisons grounded foes on switch-in. Max 2 layers.",
+    "accuracy": true
+  },
+  {
+    "id": "toxicthread",
+    "name": "Toxic Thread",
+    "type": "Poison",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Lowers the target's Speed by 1 and poisons it.",
+    "accuracy": 100
+  },
+  {
+    "id": "trailblaze",
+    "name": "Trailblaze",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 50,
+    "isContact": true,
+    "description": "100% chance to raise the user's Speed by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "transform",
+    "name": "Transform",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Copies target's stats, moves, types, and Ability.",
+    "accuracy": true
+  },
+  {
+    "id": "triattack",
+    "name": "Tri Attack",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 80,
+    "description": "20% chance to paralyze or burn or freeze target.",
+    "accuracy": 100
+  },
+  {
+    "id": "trick",
+    "name": "Trick",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "User switches its held item with the target's.",
+    "accuracy": 100
+  },
+  {
+    "id": "trickroom",
+    "name": "Trick Room",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Goes last. For 5 turns, turn order is reversed.",
+    "accuracy": true
+  },
+  {
+    "id": "trickortreat",
+    "name": "Trick-or-Treat",
+    "type": "Ghost",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Adds Ghost to the target's type(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "triplearrows",
+    "name": "Triple Arrows",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 90,
+    "description": "High crit. Target: 50% -1 Defense, 30% flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "tripleaxel",
+    "name": "Triple Axel",
+    "type": "Ice",
+    "category": "Physical",
+    "basePower": 20,
+    "isContact": true,
+    "hits": 3,
+    "description": "Hits 3 times. Each hit can miss, but power rises.",
+    "accuracy": 90
+  },
+  {
+    "id": "tropkick",
+    "name": "Trop Kick",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 85,
+    "isContact": true,
+    "description": "100% chance to lower the target's Attack by 1.",
+    "accuracy": 100
+  },
+  {
+    "id": "twinbeam",
+    "name": "Twin Beam",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 40,
+    "hits": 2,
+    "description": "Hits 2 times in one turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "uturn",
+    "name": "U-turn",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 70,
+    "isContact": true,
+    "description": "User switches out after damaging the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "upperhand",
+    "name": "Upper Hand",
+    "type": "Fighting",
+    "category": "Physical",
+    "basePower": 65,
+    "isContact": true,
+    "priority": 3,
+    "description": "100% flinch. Fails unless target using priority.",
+    "accuracy": 100
+  },
+  {
+    "id": "uproar",
+    "name": "Uproar",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 90,
+    "isSound": true,
+    "description": "Lasts 3 turns. Active Pokemon cannot fall asleep.",
+    "accuracy": 100
+  },
+  {
+    "id": "vacuumwave",
+    "name": "Vacuum Wave",
+    "type": "Fighting",
+    "category": "Special",
+    "basePower": 40,
+    "priority": 1,
+    "description": "Usually goes first.",
+    "accuracy": 100
+  },
+  {
+    "id": "venoshock",
+    "name": "Venoshock",
+    "type": "Poison",
+    "category": "Special",
+    "basePower": 65,
+    "description": "Power doubles if the target is poisoned.",
+    "accuracy": 100
+  },
+  {
+    "id": "voltswitch",
+    "name": "Volt Switch",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 70,
+    "description": "User switches out after damaging the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "volttackle",
+    "name": "Volt Tackle",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil. 10% chance to paralyze target.",
+    "accuracy": 100
+  },
+  {
+    "id": "waterpulse",
+    "name": "Water Pulse",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 60,
+    "description": "20% chance to confuse the target.",
+    "accuracy": 100
+  },
+  {
+    "id": "watershuriken",
+    "name": "Water Shuriken",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 15,
+    "priority": 1,
+    "hits": 4,
+    "description": "Usually goes first. Hits 2-5 times in one turn.",
+    "accuracy": 100
+  },
+  {
+    "id": "waterspout",
+    "name": "Water Spout",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 150,
+    "isSpread": true,
+    "description": "Less power as user's HP decreases. Hits foe(s).",
+    "accuracy": 100
+  },
+  {
+    "id": "waterfall",
+    "name": "Waterfall",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "20% chance to make the target flinch.",
+    "accuracy": 100
+  },
+  {
+    "id": "wavecrash",
+    "name": "Wave Crash",
+    "type": "Water",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil.",
+    "accuracy": 100
+  },
+  {
+    "id": "weatherball",
+    "name": "Weather Ball",
+    "type": "Normal",
+    "category": "Special",
+    "basePower": 50,
+    "description": "Power doubles and type varies in each weather.",
+    "accuracy": 100
+  },
+  {
+    "id": "whirlpool",
+    "name": "Whirlpool",
+    "type": "Water",
+    "category": "Special",
+    "basePower": 35,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 85
+  },
+  {
+    "id": "whirlwind",
+    "name": "Whirlwind",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Forces the target to switch to a random ally.",
+    "accuracy": true
+  },
+  {
+    "id": "wideguard",
+    "name": "Wide Guard",
+    "type": "Rock",
+    "category": "Status",
+    "basePower": 0,
+    "priority": 3,
+    "description": "Protects allies from multi-target moves this turn.",
+    "accuracy": true
+  },
+  {
+    "id": "wildcharge",
+    "name": "Wild Charge",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 90,
+    "isContact": true,
+    "description": "Has 1/4 recoil.",
+    "accuracy": 100
+  },
+  {
+    "id": "willowisp",
+    "name": "Will-O-Wisp",
+    "type": "Fire",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Burns the target.",
+    "accuracy": 85
+  },
+  {
+    "id": "wish",
+    "name": "Wish",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Next turn, 50% of the user's max HP is restored.",
+    "accuracy": true
+  },
+  {
+    "id": "wonderroom",
+    "name": "Wonder Room",
+    "type": "Psychic",
+    "category": "Status",
+    "basePower": 0,
+    "description": "For 5 turns, all Defense and Sp. Def stats switch.",
+    "accuracy": true
+  },
+  {
+    "id": "woodhammer",
+    "name": "Wood Hammer",
+    "type": "Grass",
+    "category": "Physical",
+    "basePower": 120,
+    "isContact": true,
+    "description": "Has 33% recoil.",
+    "accuracy": 100
+  },
+  {
+    "id": "worryseed",
+    "name": "Worry Seed",
+    "type": "Grass",
+    "category": "Status",
+    "basePower": 0,
+    "description": "The target's Ability becomes Insomnia.",
+    "accuracy": 100
+  },
+  {
+    "id": "wrap",
+    "name": "Wrap",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 15,
+    "isContact": true,
+    "description": "Traps and damages the target for 4-5 turns.",
+    "accuracy": 90
+  },
+  {
+    "id": "xscissor",
+    "name": "X-Scissor",
+    "type": "Bug",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "No additional effect.",
+    "accuracy": 100
+  },
+  {
+    "id": "yawn",
+    "name": "Yawn",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "description": "Puts the target to sleep after 1 turn.",
+    "accuracy": true
+  },
+  {
+    "id": "zapcannon",
+    "name": "Zap Cannon",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 120,
+    "description": "100% chance to paralyze the target.",
+    "accuracy": 50
+  },
+  {
+    "id": "zenheadbutt",
+    "name": "Zen Headbutt",
+    "type": "Psychic",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "20% chance to make the target flinch.",
+    "accuracy": 90
+  },
+  {
+    "id": "zingzap",
+    "name": "Zing Zap",
+    "type": "Electric",
+    "category": "Physical",
+    "basePower": 80,
+    "isContact": true,
+    "description": "30% chance to make the target flinch.",
+    "accuracy": 100
+  }
+]
