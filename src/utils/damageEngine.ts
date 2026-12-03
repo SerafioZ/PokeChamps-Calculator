@@ -8,8 +8,19 @@ import {
   SideConditions,
   SpeciesData,
 } from '../types/pokemon';
-import { applyStatStage, calcActualStat } from './statEngine';
+import { applyStatStage, calcActualStat, calcEffectiveSpeed } from './statEngine';
 import { TYPE_CHART } from './typeDefense';
+
+const TWO_TO_FIVE_HIT_MOVE_IDS = new Set([
+  'bonerush',
+  'bulletseed',
+  'iciclespear',
+  'pinmissile',
+  'rockblast',
+  'scaleshot',
+  'tailslap',
+  'watershuriken',
+]);
 
 const FALLBACK_SPREAD_MOVE_IDS = new Set([
   'acid',
@@ -337,43 +348,43 @@ export function calculateMoveDamage(params: {
     initialBP = Math.max(1, Math.floor((120 * defenderCurrentHP) / defenderMaxHP));
   } else if (move.id === 'brine' && defenderCurrentHP * 2 <= defenderMaxHP) {
     initialBP = 130;
+  } else if (move.id === 'storedpower' || move.id === 'powertrip') {
+    const positiveBoosts = Object.values(attackerBuild.stages).reduce(
+      (sum, st) => sum + (st > 0 ? st : 0),
+      0
+    );
+    initialBP = 20 + 20 * positiveBoosts;
+  } else if (move.id === 'gyroball') {
+    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, field);
+    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, field);
+    initialBP = Math.min(150, Math.max(1, Math.floor((25 * targetSpe) / Math.max(1, userSpe)) + 1));
+  } else if (move.id === 'electroball') {
+    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, field);
+    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, field);
+    const ratio = userSpe / Math.max(1, targetSpe);
+    if (ratio >= 4) initialBP = 150;
+    else if (ratio >= 3) initialBP = 120;
+    else if (ratio >= 2) initialBP = 80;
+    else if (ratio >= 1) initialBP = 60;
+    else initialBP = 40;
   }
 
-  if (move.id === 'superfang' || move.id === 'ruination' || move.id === 'naturesmadness') {
-    const eff = getTypeEffectiveness(move.type, defenderSpecies.types, move.id);
-    if (eff === 0) {
-      return {
-        moveName: move.name,
-        effectiveType: move.type,
-        category: move.category,
-        effectiveBP: 0,
-        isSpreadApplied: false,
-        isCriticalHit: false,
-        typeEffectiveness: 0,
-        defenderMaxHP,
-        defenderCurrentHP,
-        rolls: Array(16).fill(0),
-        lowRoll: 0,
-        midRoll: 0,
-        highRoll: 0,
-        lowPercent: 0,
-        midPercent: 0,
-        highPercent: 0,
-        koBadge: 'Immune',
-        koDetail: 'Immune (0x)',
-      };
-    }
-    const fixedDmg = Math.max(1, Math.floor(defenderCurrentHP / 2));
+  const makeFixedDamageResult = (
+    fixedDmg: number,
+    koBadge: MoveCalcResult['koBadge'],
+    koDetail: string,
+    effType: PokemonType = move.type,
+    typeEff = 1
+  ): MoveCalcResult => {
     const pct = Number(((fixedDmg / defenderMaxHP) * 100).toFixed(1));
-    const isKO = fixedDmg >= defenderCurrentHP;
     return {
       moveName: move.name,
-      effectiveType: move.type,
+      effectiveType: effType,
       category: move.category,
       effectiveBP: 0,
       isSpreadApplied: false,
       isCriticalHit: false,
-      typeEffectiveness: 1,
+      typeEffectiveness: typeEff,
       defenderMaxHP,
       defenderCurrentHP,
       rolls: Array(16).fill(fixedDmg),
@@ -383,9 +394,85 @@ export function calculateMoveDamage(params: {
       lowPercent: pct,
       midPercent: pct,
       highPercent: pct,
-      koBadge: isKO ? 'OHKO' : '2HKO',
-      koDetail: isKO ? 'Guaranteed OHKO' : '50% Current HP',
+      koBadge,
+      koDetail,
     };
+  };
+
+  if (move.id === 'superfang' || move.id === 'ruination' || move.id === 'naturesmadness') {
+    const eff = getTypeEffectiveness(
+      move.type,
+      defenderSpecies.types,
+      move.id,
+      attackerBuild.ability
+    );
+    if (eff === 0) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    const fixedDmg = Math.max(1, Math.floor(defenderCurrentHP / 2));
+    const isKO = fixedDmg >= defenderCurrentHP;
+    return makeFixedDamageResult(
+      fixedDmg,
+      isKO ? 'OHKO' : '2HKO',
+      isKO ? 'Guaranteed OHKO' : '50% Current HP'
+    );
+  }
+
+  if (move.id === 'seismictoss' || move.id === 'nightshade') {
+    const eff = getTypeEffectiveness(
+      move.type,
+      defenderSpecies.types,
+      move.id,
+      attackerBuild.ability
+    );
+    if (eff === 0) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    const fixedDmg = 50;
+    const hitsToKO = Math.ceil(defenderCurrentHP / fixedDmg);
+    const badge: MoveCalcResult['koBadge'] =
+      hitsToKO <= 1 ? 'OHKO' : hitsToKO === 2 ? '2HKO' : hitsToKO === 3 ? '3HKO' : '4HKO+';
+    return makeFixedDamageResult(
+      fixedDmg,
+      badge,
+      hitsToKO <= 1 ? 'Guaranteed OHKO' : `Guaranteed ${hitsToKO}HKO`
+    );
+  }
+
+  if (move.id === 'finalgambit') {
+    const eff = getTypeEffectiveness(
+      move.type,
+      defenderSpecies.types,
+      move.id,
+      attackerBuild.ability
+    );
+    if (eff === 0) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    const fixedDmg = attackerCurrentHP;
+    const isKO = fixedDmg >= defenderCurrentHP;
+    return makeFixedDamageResult(
+      fixedDmg,
+      isKO ? 'OHKO' : '2HKO',
+      isKO ? 'Guaranteed OHKO' : `Fixed ${fixedDmg} HP`
+    );
+  }
+
+  if (move.id === 'endeavor') {
+    const eff = getTypeEffectiveness(
+      move.type,
+      defenderSpecies.types,
+      move.id,
+      attackerBuild.ability
+    );
+    if (eff === 0) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    const fixedDmg = Math.max(0, defenderCurrentHP - attackerCurrentHP);
+    if (fixedDmg === 0) {
+      return makeFixedDamageResult(0, 'Status', 'No effect (target HP <= user HP)');
+    }
+    return makeFixedDamageResult(fixedDmg, '2HKO', `Drops target to ${attackerCurrentHP} HP`);
   }
 
   if (move.category === 'Status' || initialBP === 0) {
@@ -443,19 +530,17 @@ export function calculateMoveDamage(params: {
     else if (field.weather === 'Rain') effectiveType = 'Water';
     else if (field.weather === 'Sand') effectiveType = 'Rock';
     else if (field.weather === 'Snow') effectiveType = 'Ice';
+  } else if (move.id === 'terrainpulse' && field.terrain !== 'None' && attackerGrounded) {
+    baseBP = 100;
+    if (field.terrain === 'Electric') effectiveType = 'Electric';
+    else if (field.terrain === 'Grassy') effectiveType = 'Grass';
+    else if (field.terrain === 'Psychic') effectiveType = 'Psychic';
+    else if (field.terrain === 'Misty') effectiveType = 'Fairy';
   } else if (move.id === 'risingvoltage' && field.terrain === 'Electric' && defenderGrounded) {
     baseBP = 140;
   } else if (move.id === 'expandingforce' && field.terrain === 'Psychic' && attackerGrounded) {
     baseBP = 120;
     moveIsSpread = true;
-  } else if (move.id === 'grassyglide' && field.terrain === 'Grassy' && attackerGrounded) {
-    priority = 1;
-  } else if (
-    attackerBuild.ability === 'Gale Wings' &&
-    effectiveType === 'Flying' &&
-    attackerCurrentHP === attackerMaxHP
-  ) {
-    priority += 1;
   } else if (move.id === 'acrobatics' && attackerBuild.item === '(No Item)') {
     baseBP = 110;
   } else if (move.id === 'facade' && attackerHasStatus) {
@@ -485,6 +570,23 @@ export function calculateMoveDamage(params: {
     effectiveType = 'Water';
   }
 
+  if (move.id === 'grassyglide' && field.terrain === 'Grassy' && attackerGrounded) {
+    priority = 1;
+  }
+  if (
+    attackerBuild.ability === 'Gale Wings' &&
+    effectiveType === 'Flying' &&
+    attackerCurrentHP === attackerMaxHP
+  ) {
+    priority += 1;
+  }
+
+  const ignoresDefenderAbility =
+    attackerBuild.ability === 'Mold Breaker' ||
+    attackerBuild.ability === 'Teravolt' ||
+    attackerBuild.ability === 'Turboblaze';
+  const defAbility = ignoresDefenderAbility ? '' : defenderBuild.ability;
+
   let typeEffectiveness = getTypeEffectiveness(
     effectiveType,
     defenderSpecies.types,
@@ -493,24 +595,24 @@ export function calculateMoveDamage(params: {
   );
 
   let immunityReason = '';
-  if (effectiveType === 'Ground' && (defenderBuild.ability === 'Levitate' || defenderBuild.item === 'Air Balloon' || defenderBuild.ability === 'Earth Eater')) {
+  if (effectiveType === 'Ground' && (defAbility === 'Levitate' || defenderBuild.item === 'Air Balloon' || defAbility === 'Earth Eater')) {
     typeEffectiveness = 0;
-    immunityReason = `Immune (${defenderBuild.ability === 'Levitate' || defenderBuild.ability === 'Earth Eater' ? defenderBuild.ability : 'Air Balloon'})`;
-  } else if (effectiveType === 'Electric' && (defenderBuild.ability === 'Lightning Rod' || defenderBuild.ability === 'Volt Absorb' || defenderBuild.ability === 'Motor Drive')) {
+    immunityReason = `Immune (${defAbility === 'Levitate' || defAbility === 'Earth Eater' ? defAbility : 'Air Balloon'})`;
+  } else if (effectiveType === 'Electric' && (defAbility === 'Lightning Rod' || defAbility === 'Volt Absorb' || defAbility === 'Motor Drive')) {
     typeEffectiveness = 0;
-    immunityReason = `Immune (${defenderBuild.ability})`;
-  } else if (effectiveType === 'Water' && (defenderBuild.ability === 'Water Absorb' || defenderBuild.ability === 'Storm Drain' || defenderBuild.ability === 'Dry Skin')) {
+    immunityReason = `Immune (${defAbility})`;
+  } else if (effectiveType === 'Water' && (defAbility === 'Water Absorb' || defAbility === 'Storm Drain' || defAbility === 'Dry Skin')) {
     typeEffectiveness = 0;
-    immunityReason = `Immune (${defenderBuild.ability})`;
-  } else if (effectiveType === 'Fire' && (defenderBuild.ability === 'Flash Fire' || defenderBuild.ability === 'Well-Baked Body')) {
+    immunityReason = `Immune (${defAbility})`;
+  } else if (effectiveType === 'Fire' && (defAbility === 'Flash Fire' || defAbility === 'Well-Baked Body')) {
     typeEffectiveness = 0;
-    immunityReason = `Immune (${defenderBuild.ability})`;
-  } else if (effectiveType === 'Grass' && defenderBuild.ability === 'Sap Sipper') {
+    immunityReason = `Immune (${defAbility})`;
+  } else if (effectiveType === 'Grass' && defAbility === 'Sap Sipper') {
     typeEffectiveness = 0;
     immunityReason = 'Immune (Sap Sipper)';
-  } else if (priority > 0 && (defenderBuild.ability === 'Armor Tail' || defenderBuild.ability === 'Queenly Majesty' || defenderBuild.ability === 'Dazzling')) {
+  } else if (priority > 0 && (defAbility === 'Armor Tail' || defAbility === 'Queenly Majesty' || defAbility === 'Dazzling')) {
     typeEffectiveness = 0;
-    immunityReason = `Blocked (${defenderBuild.ability})`;
+    immunityReason = `Blocked (${defAbility})`;
   } else if (priority > 0 && field.terrain === 'Psychic' && defenderGrounded) {
     typeEffectiveness = 0;
     immunityReason = 'Blocked (Psychic Terrain)';
@@ -540,7 +642,7 @@ export function calculateMoveDamage(params: {
   }
 
   const critBlocked =
-    defenderBuild.ability === 'Shell Armor' || defenderBuild.ability === 'Battle Armor';
+    defAbility === 'Shell Armor' || defAbility === 'Battle Armor';
   const mercilessCrit =
     attackerBuild.ability === 'Merciless' && defenderHasPoison;
   const isCriticalHit =
@@ -586,6 +688,21 @@ export function calculateMoveDamage(params: {
   if (attackerBuild.ability === 'Mega Launcher' && PULSE_MOVE_IDS.has(move.id)) {
     bpMod = chainMod(bpMod, 6144);
   }
+  if (attackerBuild.ability === 'Punk Rock' && move.isSound) {
+    bpMod = chainMod(bpMod, 5325);
+  }
+  if (
+    effectiveType === 'Fairy' &&
+    (attackerBuild.ability === 'Fairy Aura' || defenderBuild.ability === 'Fairy Aura')
+  ) {
+    bpMod = chainMod(bpMod, 5448);
+  }
+  if (defAbility === 'Dry Skin' && effectiveType === 'Fire') {
+    bpMod = chainMod(bpMod, 5120);
+  }
+  if (defAbility === 'Heatproof' && effectiveType === 'Fire') {
+    bpMod = chainMod(bpMod, 2048);
+  }
   if (attackerBuild.ability === 'Reckless' && hasRecoilOrCrashBoost(move)) {
     bpMod = chainMod(bpMod, 4915);
   }
@@ -602,6 +719,9 @@ export function calculateMoveDamage(params: {
     defenderBuild.item !== '(No Item)' &&
     defenderSpecies.requiredItem !== defenderBuild.item
   ) {
+    bpMod = chainMod(bpMod, 6144);
+  }
+  if (move.id === 'mistyexplosion' && field.terrain === 'Misty' && attackerGrounded) {
     bpMod = chainMod(bpMod, 6144);
   }
   if (attackerSide.helpingHand) {
@@ -637,27 +757,43 @@ export function calculateMoveDamage(params: {
 
   const effectiveBP = Math.max(1, pokeRound((baseBP * bpMod) / 4096));
 
-  const atkStatKey = move.offensiveStat ?? (move.category === 'Physical' ? 'atk' : 'spa');
-  const rawAtk = calcActualStat(
-    attackerSpecies.baseStats[atkStatKey],
-    attackerBuild.sp[atkStatKey],
-    atkStatKey,
-    attackerBuild.nature
-  );
+  const isFoulPlay = move.id === 'foulplay';
+  const atkStatKey = isFoulPlay
+    ? 'atk'
+    : move.offensiveStat ?? (move.category === 'Physical' ? 'atk' : 'spa');
+  const rawAtk = isFoulPlay
+    ? calcActualStat(
+        defenderSpecies.baseStats.atk,
+        defenderBuild.sp.atk,
+        'atk',
+        defenderBuild.nature
+      )
+    : calcActualStat(
+        attackerSpecies.baseStats[atkStatKey],
+        attackerBuild.sp[atkStatKey],
+        atkStatKey,
+        attackerBuild.nature
+      );
+  const sourceAtkStage = isFoulPlay
+    ? defenderBuild.stages.atk
+    : attackerBuild.stages[atkStatKey];
   const atkStage =
-    defenderBuild.ability === 'Unaware'
+    !isFoulPlay && defAbility === 'Unaware'
       ? 0
-      : isCriticalHit && attackerBuild.stages[atkStatKey] < 0
+      : isCriticalHit && sourceAtkStage < 0
       ? 0
-      : attackerBuild.stages[atkStatKey];
+      : sourceAtkStage;
   let effectiveAtk = applyStatStage(rawAtk, atkStage);
 
   let atkMod = 4096;
   if (
-    move.category === 'Physical' &&
+    atkStatKey === 'atk' &&
     (attackerBuild.ability === 'Huge Power' || attackerBuild.ability === 'Pure Power')
   ) {
     atkMod = chainMod(atkMod, 8192);
+  }
+  if (atkStatKey === 'atk' && attackerBuild.ability === 'Hustle') {
+    atkMod = chainMod(atkMod, 6144);
   }
   if (attackerBuild.ability === 'Slow Start' && atkStatKey === 'atk') {
     atkMod = chainMod(atkMod, 2048);
@@ -668,8 +804,11 @@ export function calculateMoveDamage(params: {
   if (attackerBuild.ability === "Dragon's Maw" && effectiveType === 'Dragon') {
     atkMod = chainMod(atkMod, 6144);
   }
+  if (attackerBuild.ability === 'Water Bubble' && effectiveType === 'Water') {
+    atkMod = chainMod(atkMod, 8192);
+  }
   if (
-    move.category === 'Physical' &&
+    atkStatKey === 'atk' &&
     attackerBuild.ability === 'Guts' &&
     attackerHasStatus
   ) {
@@ -717,12 +856,18 @@ export function calculateMoveDamage(params: {
     atkMod = chainMod(atkMod, 6144);
   }
   if (
-    defenderBuild.ability === 'Thick Fat' &&
+    defAbility === 'Thick Fat' &&
     (effectiveType === 'Fire' || effectiveType === 'Ice')
   ) {
     atkMod = chainMod(atkMod, 2048);
   }
-  if (move.category === 'Physical' && attackerBuild.item === 'Choice Band') {
+  if (defAbility === 'Water Bubble' && effectiveType === 'Fire') {
+    atkMod = chainMod(atkMod, 2048);
+  }
+  if (defAbility === 'Purifying Salt' && effectiveType === 'Ghost') {
+    atkMod = chainMod(atkMod, 2048);
+  }
+  if (move.category === 'Physical' && !isFoulPlay && attackerBuild.item === 'Choice Band') {
     atkMod = chainMod(atkMod, 6144);
   }
   if (move.category === 'Special' && attackerBuild.item === 'Choice Specs') {
@@ -768,12 +913,12 @@ export function calculateMoveDamage(params: {
   }
 
   let defMod = 4096;
-  if (defStatKey === 'def' && defenderBuild.ability === 'Fur Coat') {
+  if (defStatKey === 'def' && defAbility === 'Fur Coat') {
     defMod = chainMod(defMod, 8192);
   }
   if (
     defStatKey === 'def' &&
-    defenderBuild.ability === 'Marvel Scale' &&
+    defAbility === 'Marvel Scale' &&
     defenderHasStatus
   ) {
     defMod = chainMod(defMod, 6144);
@@ -800,26 +945,26 @@ export function calculateMoveDamage(params: {
   }
   effectiveDef = Math.max(1, pokeRound((effectiveDef * defMod) / 4096));
 
-  let baseDamage = Math.floor(
-    Math.floor((22 * effectiveBP * effectiveAtk) / effectiveDef) / 50
-  ) + 2;
-
   const isSpreadApplied = moveIsSpread && attackerSide.isDoubles;
-  if (isSpreadApplied) {
-    baseDamage = pokeRound((baseDamage * 3072) / 4096);
-  }
+  const computeBaseDamageForBP = (bp: number): number => {
+    let bd = Math.floor(Math.floor((22 * bp * effectiveAtk) / effectiveDef) / 50) + 2;
+    if (isSpreadApplied) {
+      bd = pokeRound((bd * 3072) / 4096);
+    }
+    if (field.weather === 'Sun') {
+      if (effectiveType === 'Fire') bd = pokeRound((bd * 6144) / 4096);
+      else if (effectiveType === 'Water') bd = pokeRound((bd * 2048) / 4096);
+    } else if (field.weather === 'Rain') {
+      if (effectiveType === 'Water') bd = pokeRound((bd * 6144) / 4096);
+      else if (effectiveType === 'Fire') bd = pokeRound((bd * 2048) / 4096);
+    }
+    if (isCriticalHit) {
+      bd = pokeRound((bd * 6144) / 4096);
+    }
+    return bd;
+  };
 
-  if (field.weather === 'Sun') {
-    if (effectiveType === 'Fire') baseDamage = pokeRound((baseDamage * 6144) / 4096);
-    else if (effectiveType === 'Water') baseDamage = pokeRound((baseDamage * 2048) / 4096);
-  } else if (field.weather === 'Rain') {
-    if (effectiveType === 'Water') baseDamage = pokeRound((baseDamage * 6144) / 4096);
-    else if (effectiveType === 'Fire') baseDamage = pokeRound((baseDamage * 2048) / 4096);
-  }
-
-  if (isCriticalHit) {
-    baseDamage = pokeRound((baseDamage * 6144) / 4096);
-  }
+  const baseDamage = computeBaseDamageForBP(effectiveBP);
 
   const hasStab = attackerSpecies.types.includes(effectiveType);
   const stabMod = hasStab
@@ -838,7 +983,7 @@ export function calculateMoveDamage(params: {
   const defenderUsesDoublesScreens = Boolean(
     defenderSide.isDoubles || defenderSide.autoSingleFromMove
   );
-  if (!isCriticalHit) {
+  if (!isCriticalHit && attackerBuild.ability !== 'Infiltrator') {
     if (
       move.category === 'Physical' &&
       (defenderSide.reflect || defenderSide.auroraVeil)
@@ -853,19 +998,28 @@ export function calculateMoveDamage(params: {
   }
 
   if (
-    (defenderBuild.ability === 'Multiscale' ||
+    (defAbility === 'Multiscale' ||
       defenderBuild.ability === 'Shadow Shield') &&
     defenderCurrentHP === defenderMaxHP
   ) {
     finalMod = chainMod(finalMod, 2048);
   }
-  if (move.category === 'Special' && defenderBuild.ability === 'Ice Scales') {
+  if (move.category === 'Special' && defAbility === 'Ice Scales') {
+    finalMod = chainMod(finalMod, 2048);
+  }
+  if (defAbility === 'Fluffy' && move.isContact && !punchGloveBlocksContact) {
+    finalMod = chainMod(finalMod, 2048);
+  }
+  if (defAbility === 'Fluffy' && effectiveType === 'Fire') {
+    finalMod = chainMod(finalMod, 8192);
+  }
+  if (defAbility === 'Punk Rock' && move.isSound) {
     finalMod = chainMod(finalMod, 2048);
   }
   if (
     typeEffectiveness > 1 &&
-    (defenderBuild.ability === 'Filter' ||
-      defenderBuild.ability === 'Solid Rock' ||
+    (defAbility === 'Filter' ||
+      defAbility === 'Solid Rock' ||
       defenderBuild.ability === 'Prism Armor')
   ) {
     finalMod = chainMod(finalMod, 3072);
@@ -889,24 +1043,44 @@ export function calculateMoveDamage(params: {
     finalMod = chainMod(finalMod, 2048);
   }
 
-  const rolls: number[] = [];
-  const hitCount = move.hits ?? 1;
-
-  for (let r = 85; r <= 100; r++) {
-    let d = Math.floor((baseDamage * r) / 100);
+  const applyRollMods = (bd: number, r: number): number => {
+    let d = Math.floor((bd * r) / 100);
     if (stabMod !== 4096) d = pokeRound((d * stabMod) / 4096);
     d = Math.floor(d * typeEffectiveness);
     if (isBurnedPhysical) d = pokeRound((d * 2048) / 4096);
     if (finalMod !== 4096) d = pokeRound((d * finalMod) / 4096);
-    d = Math.max(1, d);
+    return Math.max(1, d);
+  };
 
-    if (hitCount > 1) {
-      d *= hitCount;
-    } else if (attackerBuild.ability === 'Parental Bond' && !moveIsSpread) {
-      d += Math.max(1, Math.floor(d * 0.25));
+  const rolls: number[] = [];
+  const isSkillLinkMulti =
+    attackerBuild.ability === 'Skill Link' && TWO_TO_FIVE_HIT_MOVE_IDS.has(move.id);
+  const hitCount = isSkillLinkMulti ? 5 : move.hits ?? 1;
+
+  let displayEffectiveBP = effectiveBP;
+  if (move.id === 'tripleaxel') {
+    const hitBPs = [20, 40, 60].map((bp) => Math.max(1, pokeRound((bp * bpMod) / 4096)));
+    displayEffectiveBP = hitBPs[0] + hitBPs[1] + hitBPs[2];
+    const hitBaseDamages = hitBPs.map((bp) => computeBaseDamageForBP(bp));
+    for (let r = 85; r <= 100; r++) {
+      const total =
+        applyRollMods(hitBaseDamages[0], r) +
+        applyRollMods(hitBaseDamages[1], r) +
+        applyRollMods(hitBaseDamages[2], r);
+      rolls.push(total);
     }
+  } else {
+    for (let r = 85; r <= 100; r++) {
+      let d = applyRollMods(baseDamage, r);
 
-    rolls.push(d);
+      if (hitCount > 1) {
+        d *= hitCount;
+      } else if (attackerBuild.ability === 'Parental Bond' && !moveIsSpread) {
+        d += Math.max(1, Math.floor(d * 0.25));
+      }
+
+      rolls.push(d);
+    }
   }
 
   const lowRoll = rolls[0];
@@ -957,7 +1131,7 @@ export function calculateMoveDamage(params: {
     moveName: move.name,
     effectiveType,
     category: move.category,
-    effectiveBP,
+    effectiveBP: displayEffectiveBP,
     isSpreadApplied,
     isCriticalHit,
     typeEffectiveness,

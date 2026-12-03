@@ -10,6 +10,7 @@ import {
   TypeDefenseEntry,
 } from '../utils/typeDefense';
 import { TYPE_BADGE_CLASSES, TYPE_GLOW_RGB } from '../utils/typeColors';
+import { PokemonSprite } from './PokemonSprite';
 
 interface TypeCalculatorViewProps {
   speciesList: SpeciesData[];
@@ -256,12 +257,7 @@ export const TypeCalculatorView: React.FC<TypeCalculatorViewProps> = ({
                     className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-left hover:bg-[#1B1E24] focus:bg-[#1B1E24] focus:outline-none transition-colors"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <img
-                        src={`/sprites/pokemon/${sp.spriteFile}`}
-                        alt=""
-                        className="w-6 h-6 object-contain shrink-0"
-                        loading="lazy"
-                      />
+                      <PokemonSprite species={sp} size="sm" className="!w-6 !h-6" />
                       <span className="text-[13px] font-medium text-[#F4F4F5] truncate">
                         {sp.name}
                       </span>
@@ -397,11 +393,7 @@ export const TypeCalculatorView: React.FC<TypeCalculatorViewProps> = ({
         >
           <div className="flex items-center gap-3 min-w-0">
             {linkedSpecies && (
-              <img
-                src={`/sprites/pokemon/${linkedSpecies.spriteFile}`}
-                alt={linkedSpecies.name}
-                className="w-12 h-12 object-contain shrink-0"
-              />
+              <PokemonSprite species={linkedSpecies} size="lg" priority />
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">

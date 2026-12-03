@@ -432,6 +432,7 @@
     "category": "Physical",
     "basePower": 80,
     "isContact": true,
+    "offensiveStat": "def",
     "description": "Uses user's Def stat as Atk in damage calculation.",
     "accuracy": 100
   },
@@ -450,7 +451,7 @@
     "name": "Bone Rush",
     "type": "Ground",
     "category": "Physical",
-    "basePower": 30,
+    "basePower": 25,
     "hits": 4,
     "description": "Hits 2-5 times in one turn.",
     "accuracy": 90
@@ -1119,7 +1120,7 @@
     "type": "Dragon",
     "category": "Physical",
     "basePower": 50,
-    "hits": 4,
+    "hits": 2,
     "description": "Hits twice. Doubles: Tries to hit each foe once.",
     "accuracy": 100
   },

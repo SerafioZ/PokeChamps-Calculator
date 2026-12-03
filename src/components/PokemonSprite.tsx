@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SpeciesData } from '../types/pokemon';
 
 interface PokemonSpriteProps {
@@ -20,8 +20,15 @@ export const PokemonSprite: React.FC<PokemonSpriteProps> = ({
   priority = false,
   className = '',
 }) => {
+  const spriteUrl = `${import.meta.env.BASE_URL}sprites/pokemon/${
+    species.spriteFile || `${species.id}.webp`
+  }`;
   const [imgFailed, setImgFailed] = useState(false);
-  const spriteUrl = `/sprites/pokemon/${species.spriteFile || `${species.id}.webp`}`;
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [spriteUrl]);
+
   const cfg = SIZE_CONFIG[size];
 
   return (

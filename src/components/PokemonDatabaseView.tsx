@@ -236,7 +236,7 @@ export const PokemonDatabaseView: React.FC<PokemonDatabaseViewProps> = ({
       </div>
 
       <div
-        className="overflow-auto flex-1 min-h-0"
+        className="overflow-auto flex-1 min-h-0 max-h-[75vh] xl:max-h-none"
         onScroll={() => {
           if (popover) setPopover(null);
         }}

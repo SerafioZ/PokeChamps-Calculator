@@ -58,6 +58,9 @@ export const ShowdownModal: React.FC<ShowdownModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby={headingId}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
       <form

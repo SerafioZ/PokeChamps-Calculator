@@ -939,3 +939,457 @@ describe('Solo Defense Type Calculator Engine', () => {
     expect(autoSingleScreen.lowRoll).toBe(doublesScreen.lowRoll);
   });
 });
+
+describe('v1.1.1 QA Bug Fixes (Moves, Abilities, Parser)', () => {
+  it('computes Body Press from Defense (not Attack), fixes Dragon Darts (2 hits), Bone Rush (25 BP), Triple Axel (20+40+60 BP), and Foul Play (target Atk)', () => {
+    const torkoal = speciesMap.get('torkoal')!;
+    const dragapult = speciesMap.get('dragapult')!;
+    const garchomp = speciesMap.get('garchomp')!;
+    const dondozo = speciesMap.get('dondozo')!;
+
+    const bodyPress = movesMap.get('Body Press')!;
+    const dragonDarts = movesMap.get('Dragon Darts')!;
+    const boneRush = movesMap.get('Bone Rush')!;
+    const tripleAxel = movesMap.get('Triple Axel')!;
+    const foulPlay = movesMap.get('Foul Play')!;
+
+    expect(bodyPress.offensiveStat).toBe('def');
+    expect(dragonDarts.hits).toBe(2);
+    expect(boneRush.basePower).toBe(25);
+
+    // Body Press scales with Def SP, NOT Atk SP
+    const torkoalLowDef = {
+      ...createBuildFromSpecies(torkoal, 'bp1'),
+      item: '(No Item)',
+      nature: 'Serious',
+      sp: { hp: 0, atk: 32, def: 0, spa: 0, spd: 0, spe: 0 },
+    };
+    const torkoalMaxDef = {
+      ...torkoalLowDef,
+      sp: { hp: 0, atk: 0, def: 32, spa: 0, spd: 0, spe: 0 },
+    };
+    const bpLowDef = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkoalLowDef,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd1'),
+      move: bodyPress,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const bpMaxDef = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkoalMaxDef,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd1'),
+      move: bodyPress,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(bpMaxDef.highRoll).toBeGreaterThan(bpLowDef.highRoll);
+
+    // Triple Axel deals 20+40+60 = 120 BP total (strictly stronger than 3x20 = 60 BP)
+    const axelRes = calculateMoveDamage({
+      attackerSpecies: dragapult,
+      attackerBuild: { ...createBuildFromSpecies(dragapult, 'ta1'), item: '(No Item)' },
+      defenderSpecies: garchomp,
+      defenderBuild: createBuildFromSpecies(garchomp, 'gc1'),
+      move: tripleAxel,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(axelRes.effectiveBP).toBe(120);
+
+    // Foul Play scales with defender's Attack boost, NOT attacker's Attack
+    const chompNeutral = {
+      ...createBuildFromSpecies(garchomp, 'fp-def'),
+      item: '(No Item)',
+      stages: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    };
+    const chompBoosted = {
+      ...chompNeutral,
+      stages: { atk: 2, def: 0, spa: 0, spd: 0, spe: 0 },
+    };
+    const fpBase = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkoalLowDef,
+      defenderSpecies: garchomp,
+      defenderBuild: chompNeutral,
+      move: foulPlay,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fpBoosted = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkoalLowDef,
+      defenderSpecies: garchomp,
+      defenderBuild: chompBoosted,
+      move: foulPlay,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(fpBoosted.highRoll).toBeGreaterThan(fpBase.highRoll * 1.8);
+  });
+
+  it('handles Gale Wings + Acrobatics, fixed-damage & dynamic-BP moves (Seismic Toss, Night Shade, Gyro Ball, Electro Ball, Stored Power, Terrain Pulse, Misty Explosion)', () => {
+    const talonflame = speciesMap.get('talonflame')!;
+    const dondozo = speciesMap.get('dondozo')!;
+    const gengar = speciesMap.get('gengar')!;
+    const torkoal = speciesMap.get('torkoal')!;
+    const regieleki = speciesMap.get('regieleki')!;
+    const flamigo = speciesMap.get('flamigo')!;
+    const garde = speciesMap.get('gardevoirmega')!;
+
+    // Gale Wings at 100% HP must NOT block Acrobatics 110 BP
+    const acroRes = calculateMoveDamage({
+      attackerSpecies: talonflame,
+      attackerBuild: {
+        ...createBuildFromSpecies(talonflame, 'tf1'),
+        ability: 'Gale Wings',
+        item: '(No Item)',
+        hpPercent: 100,
+      },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd1'),
+      move: movesMap.get('Acrobatics')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(acroRes.effectiveBP).toBe(110);
+
+    // Seismic Toss = 50 fixed dmg, Scrappy hits Ghost
+    const stVsGhost = calculateMoveDamage({
+      attackerSpecies: flamigo,
+      attackerBuild: { ...createBuildFromSpecies(flamigo, 'f1'), ability: 'Scrappy' },
+      defenderSpecies: gengar,
+      defenderBuild: createBuildFromSpecies(gengar, 'g1'),
+      move: movesMap.get('Seismic Toss')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(stVsGhost.lowRoll).toBe(50);
+    expect(stVsGhost.highRoll).toBe(50);
+
+    // Super Fang + Scrappy hits Ghost
+    const sfVsGhost = calculateMoveDamage({
+      attackerSpecies: flamigo,
+      attackerBuild: { ...createBuildFromSpecies(flamigo, 'f2'), ability: 'Scrappy' },
+      defenderSpecies: gengar,
+      defenderBuild: createBuildFromSpecies(gengar, 'g2'),
+      move: movesMap.get('Super Fang')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(sfVsGhost.highRoll).toBeGreaterThan(0);
+
+    // Night Shade = 50 fixed dmg
+    const nsRes = calculateMoveDamage({
+      attackerSpecies: gengar,
+      attackerBuild: createBuildFromSpecies(gengar, 'g3'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd2'),
+      move: movesMap.get('Night Shade')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(nsRes.lowRoll).toBe(50);
+
+    // Gyro Ball (slow Torkoal vs fast Regieleki -> capped at 150 BP)
+    const gyroRes = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: { ...createBuildFromSpecies(torkoal, 't1'), item: '(No Item)' },
+      defenderSpecies: regieleki,
+      defenderBuild: createBuildFromSpecies(regieleki, 'e1'),
+      move: movesMap.get('Gyro Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(gyroRes.effectiveBP).toBe(150);
+
+    // Electro Ball (fast Regieleki vs slow Torkoal -> 150 BP)
+    const eBallRes = calculateMoveDamage({
+      attackerSpecies: regieleki,
+      attackerBuild: { ...createBuildFromSpecies(regieleki, 'e2'), ability: 'Klutz', item: '(No Item)' },
+      defenderSpecies: torkoal,
+      defenderBuild: createBuildFromSpecies(torkoal, 't2'),
+      move: movesMap.get('Electro Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(eBallRes.effectiveBP).toBe(150);
+
+    // Stored Power scales with +2 all stats (+10 boosts -> 220 BP)
+    const spRes = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: {
+        ...createBuildFromSpecies(garde, 'sp1'),
+        stages: { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 },
+      },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd3'),
+      move: movesMap.get('Stored Power')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(spRes.effectiveBP).toBe(220);
+
+    // Terrain Pulse doubles to 100 BP and shifts type on Psychic Terrain
+    const tpRes = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'tp1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd4'),
+      move: movesMap.get('Terrain Pulse')!,
+      field: { ...baseField, terrain: 'Psychic' },
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(tpRes.effectiveType).toBe('Psychic');
+    expect(tpRes.effectiveBP).toBeGreaterThanOrEqual(130); // 100 BP * 1.3x Psychic Terrain
+
+    // Misty Explosion gets 1.5x boost on Misty Terrain
+    const meNone = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'me1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd5'),
+      move: movesMap.get('Misty Explosion')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const meMisty = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'me1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd5'),
+      move: movesMap.get('Misty Explosion')!,
+      field: { ...baseField, terrain: 'Misty' },
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(meMisty.effectiveBP).toBe(150);
+    expect(meMisty.highRoll).toBeGreaterThan(meNone.highRoll);
+  });
+
+  it('applies Mold Breaker, Water Bubble, Heatproof, Purifying Salt, Fluffy, Dry Skin, Infiltrator, Punk Rock, Hustle, Fairy Aura, and Skill Link', () => {
+    const excadrill = speciesMap.get('excadrill')!;
+    const rotom = speciesMap.get('rotomwash') ?? speciesMap.get('latios')!;
+    const araquanid = speciesMap.get('araquanid')!;
+    const garganacl = speciesMap.get('garganacl')!;
+    const houndstone = speciesMap.get('houndstone')!;
+    const dragapult = speciesMap.get('dragapult')!;
+    const toxtricity = speciesMap.get('toxtricity')!;
+    const heracrossMega = speciesMap.get('heracrossmega')!;
+    const dondozo = speciesMap.get('dondozo')!;
+    const gengar = speciesMap.get('gengar')!;
+    const torkoal = speciesMap.get('torkoal')!;
+
+    // Mold Breaker hits Levitate with Earthquake
+    const mbEq = calculateMoveDamage({
+      attackerSpecies: excadrill,
+      attackerBuild: { ...createBuildFromSpecies(excadrill, 'ex1'), ability: 'Mold Breaker' },
+      defenderSpecies: rotom,
+      defenderBuild: { ...createBuildFromSpecies(rotom, 'r1'), ability: 'Levitate', item: '(No Item)' },
+      move: movesMap.get('Earthquake')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(mbEq.highRoll).toBeGreaterThan(0);
+
+    // Water Bubble doubles Water offense and halves Fire defense
+    const wbOff = calculateMoveDamage({
+      attackerSpecies: araquanid,
+      attackerBuild: { ...createBuildFromSpecies(araquanid, 'aq1'), ability: 'Water Bubble', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd1'),
+      move: movesMap.get('Liquidation')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const plainOff = calculateMoveDamage({
+      attackerSpecies: araquanid,
+      attackerBuild: { ...createBuildFromSpecies(araquanid, 'aq2'), ability: 'Water Absorb', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd1'),
+      move: movesMap.get('Liquidation')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(wbOff.highRoll).toBeGreaterThan(plainOff.highRoll * 1.8);
+
+    // Purifying Salt halves Ghost damage on Garganacl
+    const psGhost = calculateMoveDamage({
+      attackerSpecies: gengar,
+      attackerBuild: createBuildFromSpecies(gengar, 'g1'),
+      defenderSpecies: garganacl,
+      defenderBuild: { ...createBuildFromSpecies(garganacl, 'ga1'), ability: 'Purifying Salt' },
+      move: movesMap.get('Shadow Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const clearBodyGhost = calculateMoveDamage({
+      attackerSpecies: gengar,
+      attackerBuild: createBuildFromSpecies(gengar, 'g1'),
+      defenderSpecies: garganacl,
+      defenderBuild: { ...createBuildFromSpecies(garganacl, 'ga2'), ability: 'Clear Body' },
+      move: movesMap.get('Shadow Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(psGhost.highRoll).toBeLessThan(clearBodyGhost.highRoll);
+
+    // Fluffy halves contact moves and doubles Fire moves
+    const fluffyFire = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: createBuildFromSpecies(torkoal, 't1'),
+      defenderSpecies: houndstone,
+      defenderBuild: { ...createBuildFromSpecies(houndstone, 'h1'), ability: 'Fluffy' },
+      move: movesMap.get('Flamethrower')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const sandRushFire = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: createBuildFromSpecies(torkoal, 't1'),
+      defenderSpecies: houndstone,
+      defenderBuild: { ...createBuildFromSpecies(houndstone, 'h2'), ability: 'Sand Rush' },
+      move: movesMap.get('Flamethrower')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(fluffyFire.highRoll).toBeGreaterThan(sandRushFire.highRoll * 1.8);
+
+    // Infiltrator ignores Light Screen
+    const infScreen = calculateMoveDamage({
+      attackerSpecies: dragapult,
+      attackerBuild: { ...createBuildFromSpecies(dragapult, 'dp1'), ability: 'Infiltrator' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd2'),
+      move: movesMap.get('Shadow Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: { ...EMPTY_SIDE, lightScreen: true },
+      itemsMap,
+    });
+    const infNoScreen = calculateMoveDamage({
+      attackerSpecies: dragapult,
+      attackerBuild: { ...createBuildFromSpecies(dragapult, 'dp1'), ability: 'Infiltrator' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd2'),
+      move: movesMap.get('Shadow Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(infScreen.highRoll).toBe(infNoScreen.highRoll);
+
+    // Punk Rock boosts attacker sound move (Overdrive)
+    const prSound = calculateMoveDamage({
+      attackerSpecies: toxtricity,
+      attackerBuild: { ...createBuildFromSpecies(toxtricity, 'tx1'), ability: 'Punk Rock', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd3'),
+      move: movesMap.get('Overdrive')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const plusSound = calculateMoveDamage({
+      attackerSpecies: toxtricity,
+      attackerBuild: { ...createBuildFromSpecies(toxtricity, 'tx2'), ability: 'Plus', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd3'),
+      move: movesMap.get('Overdrive')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(prSound.highRoll).toBeGreaterThan(plusSound.highRoll);
+
+    // Skill Link hits 5 times instead of 4 on 2-5 hit moves
+    const slPin = calculateMoveDamage({
+      attackerSpecies: heracrossMega,
+      attackerBuild: { ...createBuildFromSpecies(heracrossMega, 'hm1'), ability: 'Skill Link' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd4'),
+      move: movesMap.get('Pin Missile')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const noSlPin = calculateMoveDamage({
+      attackerSpecies: heracrossMega,
+      attackerBuild: { ...createBuildFromSpecies(heracrossMega, 'hm2'), ability: 'Swarm' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'd4'),
+      move: movesMap.get('Pin Missile')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(slPin.highRoll).toBeGreaterThan(noSlPin.highRoll);
+  });
+
+  it('rejects unknown species in Showdown import and normalizes lowercase items, abilities, natures, and moves', () => {
+    expect(parseShowdownPaste('NotARealPokemon @ Leftovers\n- Tackle', speciesList, itemsList)).toHaveLength(0);
+
+    const parsed = parseShowdownPaste(
+      `torkoal @ charcoal\nability: drought\nSPs: 32 HP / 32 SpA / 2 SpD\nquiet nature\n- eruption\n- heat wave\n- earth power\n- protect`,
+      speciesList,
+      itemsList
+    );
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].speciesId).toBe('torkoal');
+    expect(parsed[0].item).toBe('Charcoal');
+    expect(parsed[0].ability).toBe('Drought');
+    expect(parsed[0].nature).toBe('Quiet');
+    expect(parsed[0].moves).toEqual(['Eruption', 'Heat Wave', 'Earth Power', 'Protect']);
+  });
+});

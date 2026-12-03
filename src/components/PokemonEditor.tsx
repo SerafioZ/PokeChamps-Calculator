@@ -78,8 +78,16 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
   const [speciesOpen, setSpeciesOpen] = useState(false);
   const [speciesQuery, setSpeciesQuery] = useState('');
   const [infoPopover, setInfoPopover] = useState<InfoPopoverState | null>(null);
+  const [hpInput, setHpInput] = useState<string>(
+    String(Math.max(1, Math.min(100, build.hpPercent ?? 100)))
+  );
   const pickerRef = useRef<HTMLDivElement>(null);
   const infoPopoverRef = useRef<HTMLDivElement>(null);
+
+  const hpPctSynced = Math.max(1, Math.min(100, build.hpPercent ?? 100));
+  useEffect(() => {
+    setHpInput(String(hpPctSynced));
+  }, [hpPctSynced]);
 
   useEffect(() => {
     if (!infoPopover) return;
@@ -197,17 +205,35 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
       const nextAbility = nextSpecies.abilities.includes(build.ability)
         ? build.ability
         : nextSpecies.abilities[0];
-      const nextMoves = build.moves.map((mv, idx) =>
-        nextSpecies.legalMoves.includes(mv)
-          ? mv
-          : nextSpecies.legalMoves[idx] ?? nextSpecies.legalMoves[0] ?? 'Protect'
-      ) as [string, string, string, string];
+      const usedMoves = new Set<string>();
+      const nextMoves = build.moves.map((mv) => {
+        if (mv && nextSpecies.legalMoves.includes(mv) && !usedMoves.has(mv)) {
+          usedMoves.add(mv);
+          return mv;
+        }
+        const replacement = nextSpecies.legalMoves.find((lm) => !usedMoves.has(lm));
+        if (replacement) {
+          usedMoves.add(replacement);
+          return replacement;
+        }
+        return '';
+      }) as [string, string, string, string];
+
+      let nextStatus = build.status;
+      if (nextItem === 'Flame Orb') {
+        nextStatus = 'Burn';
+      } else if (nextItem === 'Toxic Orb') {
+        nextStatus = 'Poison';
+      } else if (build.item === 'Flame Orb' || build.item === 'Toxic Orb') {
+        nextStatus = 'None';
+      }
 
       onChangeBuild({
         ...build,
         speciesId: nextSpecies.id,
         item: nextItem,
         ability: nextAbility,
+        status: nextStatus,
         moves: nextMoves,
       });
     } else {
@@ -681,6 +707,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
 
                 <button
                   type="button"
+                  disabled={build.item === 'Flame Orb'}
                   aria-pressed={isBurned}
                   aria-label="Toggle Burned status"
                   title={
@@ -694,7 +721,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
                       status: isBurned ? 'None' : 'Burn',
                     })
                   }
-                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
+                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium border transition-colors disabled:opacity-80 ${
                     isBurned
                       ? 'bg-[#F97316]/22 text-[#FFEDD5] border-[#FB923C]/50 font-semibold'
                       : 'bg-[#1B1E24] text-[#A6AAB4] border-white/[0.07] hover:text-[#F4F4F5]'
@@ -705,6 +732,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
 
                 <button
                   type="button"
+                  disabled={build.item === 'Toxic Orb'}
                   aria-pressed={isPoisoned}
                   aria-label="Toggle Poisoned status"
                   title={
@@ -718,7 +746,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
                       status: isPoisoned ? 'None' : 'Poison',
                     })
                   }
-                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium border transition-colors ${
+                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium border transition-colors disabled:opacity-80 ${
                     isPoisoned
                       ? 'bg-[#A855F7]/22 text-[#E9D5FF] border-[#C084FC]/50 font-semibold'
                       : 'bg-[#1B1E24] text-[#A6AAB4] border-white/[0.07] hover:text-[#F4F4F5]'
@@ -772,16 +800,29 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
                 aria-label="HP percentage"
                 min={1}
                 max={100}
-                value={hpPct}
-                onChange={(e) =>
-                  onChangeBuild({
-                    ...build,
-                    hpPercent: Math.max(
-                      1,
-                      Math.min(100, parseInt(e.target.value || '100', 10))
-                    ),
-                  })
-                }
+                value={hpInput}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setHpInput(raw);
+                  if (raw.trim() === '') return;
+                  const parsed = parseInt(raw, 10);
+                  if (!Number.isNaN(parsed)) {
+                    onChangeBuild({
+                      ...build,
+                      hpPercent: Math.max(1, Math.min(100, parsed)),
+                    });
+                  }
+                }}
+                onBlur={() => {
+                  const parsed = parseInt(hpInput, 10);
+                  const clamped = Number.isNaN(parsed)
+                    ? hpPct
+                    : Math.max(1, Math.min(100, parsed));
+                  setHpInput(String(clamped));
+                  if (clamped !== hpPct) {
+                    onChangeBuild({ ...build, hpPercent: clamped });
+                  }
+                }}
                 className="w-12 py-1 text-center text-[12px] tabular-nums rounded-md bg-[#1B1E24] border border-white/[0.07] text-[#F4F4F5]"
               />
             </div>
@@ -832,13 +873,13 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
 
       {/* Stat Table: 13-14px labels, 15px bold tabular-nums Final Stat, expands evenly */}
       <div className="pt-3 border-t border-white/[0.07] flex-1 flex flex-col justify-between gap-2">
-        <div className="grid grid-cols-[40px_42px_54px_48px_1fr_52px_42px] items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A6AAB4]">
+        <div className="grid grid-cols-[34px_48px_42px_1fr_44px_40px] sm:grid-cols-[40px_42px_54px_48px_1fr_52px_42px] items-center gap-1.5 sm:gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A6AAB4]">
           <span>Stat</span>
-          <span className="text-right">Awal</span>
+          <span className="hidden sm:block text-right">Start</span>
           <span className="text-center">Stage</span>
           <span className="text-center">+SP</span>
           <span>SP (0-32)</span>
-          <span className="text-right">Akhir</span>
+          <span className="text-right">Final</span>
           <span className="text-center">+/-</span>
         </div>
 
@@ -866,7 +907,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
             return (
               <div
                 key={row.key}
-                className="grid grid-cols-[40px_42px_54px_48px_1fr_52px_42px] items-center gap-2 py-0.5"
+                className="grid grid-cols-[34px_48px_42px_1fr_44px_40px] sm:grid-cols-[40px_42px_54px_48px_1fr_52px_42px] items-center gap-1.5 sm:gap-2 py-0.5"
               >
                 <span
                   className={`text-[13px] font-semibold ${
@@ -880,7 +921,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
                   {row.label}
                 </span>
 
-                <span className="text-[13px] tabular-nums text-[#A6AAB4] text-right">
+                <span className="hidden sm:block text-[13px] tabular-nums text-[#A6AAB4] text-right">
                   {initialVal}
                 </span>
 

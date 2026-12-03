@@ -1,5 +1,5 @@
-import { PokemonBuild, SpeciesData, StatKey, StatSpread } from '../types/pokemon';
-import { clampStatSP, evToSP, MAX_SP_PER_STAT } from './statEngine';
+import { ItemData, PokemonBuild, SpeciesData, StatKey, StatSpread } from '../types/pokemon';
+import { clampStatSP, evToSP, MAX_SP_PER_STAT, NATURES } from './statEngine';
 
 const STAT_TOKEN_MAP: Record<string, StatKey> = {
   hp: 'hp',
@@ -70,21 +70,32 @@ export function exportTeamShowdown(
   return team.map((p) => exportPokemonShowdown(p, speciesMap)).join('\n\n');
 }
 
+function normalizeToken(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
 function resolveSpecies(rawName: string, speciesList: SpeciesData[]): SpeciesData | undefined {
   const cleaned = rawName
     .replace(/\((M|F)\)/gi, '')
     .trim();
+  if (!cleaned) return undefined;
 
   // Handle "Nickname (Species)" format
   const parenMatch = cleaned.match(/\(([^)]+)\)$/);
   const candidate = parenMatch ? parenMatch[1].trim() : cleaned;
-  const norm = candidate.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const norm = normalizeToken(candidate);
+  if (!norm) return undefined;
 
-  return (
+  const exactMatch =
     speciesList.find((s) => s.name.toLowerCase() === candidate.toLowerCase()) ||
-    speciesList.find((s) => s.id.toLowerCase() === norm) ||
-    speciesList.find((s) => candidate.toLowerCase().includes(s.name.toLowerCase()))
-  );
+    speciesList.find((s) => s.id.toLowerCase() === norm);
+  if (exactMatch) return exactMatch;
+
+  // Fallback substring match preferring the longest species name first
+  const candidates = speciesList
+    .filter((s) => candidate.toLowerCase().includes(s.name.toLowerCase()))
+    .sort((a, b) => b.name.length - a.name.length);
+  return candidates[0];
 }
 
 /**
@@ -93,7 +104,8 @@ function resolveSpecies(rawName: string, speciesList: SpeciesData[]): SpeciesDat
  */
 export function parseShowdownPaste(
   paste: string,
-  speciesList: SpeciesData[]
+  speciesList: SpeciesData[],
+  itemsList?: ItemData[]
 ): PokemonBuild[] {
   const blocks = paste
     .trim()
@@ -115,8 +127,21 @@ export function parseShowdownPaste(
     const rawSpeciesPart = headerParts[0].trim();
     const rawItem = headerParts[1]?.trim() || '(No Item)';
 
-    const matchedSpecies = resolveSpecies(rawSpeciesPart, speciesList) || speciesList[0];
+    const matchedSpecies = resolveSpecies(rawSpeciesPart, speciesList);
+    if (!matchedSpecies) continue;
+
     let item = matchedSpecies.requiredItem || rawItem;
+    if (!matchedSpecies.requiredItem && itemsList && rawItem !== '(No Item)') {
+      const itemNorm = normalizeToken(rawItem);
+      const canonicalItem = itemsList.find(
+        (it) =>
+          it.category !== 'Mega Stone' &&
+          (it.name.toLowerCase() === rawItem.toLowerCase() ||
+            normalizeToken(it.name) === itemNorm)
+      );
+      item = canonicalItem ? canonicalItem.name : '(No Item)';
+    }
+
     let ability = matchedSpecies.abilities[0] || 'None';
     let nature = 'Serious';
     let sp: StatSpread = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
@@ -126,7 +151,13 @@ export function parseShowdownPaste(
       const line = lines[i];
       if (/^Ability:/i.test(line)) {
         const ab = line.replace(/^Ability:\s*/i, '').trim();
-        if (ab) ability = ab;
+        if (ab) {
+          const abNorm = normalizeToken(ab);
+          const matchedAb = matchedSpecies.abilities.find(
+            (a) => a.toLowerCase() === ab.toLowerCase() || normalizeToken(a) === abNorm
+          );
+          if (matchedAb) ability = matchedAb;
+        }
       } else if (/^(SPs|SP):/i.test(line)) {
         const spBody = line.replace(/^(SPs|SP):\s*/i, '');
         for (const chunk of spBody.split('/')) {
@@ -155,20 +186,34 @@ export function parseShowdownPaste(
         }
       } else if (/Nature$/i.test(line)) {
         const nat = line.replace(/\s*Nature$/i, '').trim();
-        if (nat) nature = nat;
+        if (nat) {
+          const matchedNature = NATURES.find(
+            (n) => n.name.toLowerCase() === nat.toLowerCase()
+          );
+          if (matchedNature) nature = matchedNature.name;
+        }
       } else if (line.startsWith('-')) {
         const mv = line.replace(/^-\s*/, '').trim();
         if (mv && parsedMoves.length < 4) {
-          parsedMoves.push(mv);
+          const mvNorm = normalizeToken(mv);
+          const matchedMove = matchedSpecies.legalMoves.find(
+            (lm) => lm.toLowerCase() === mv.toLowerCase() || normalizeToken(lm) === mvNorm
+          );
+          if (matchedMove && !parsedMoves.includes(matchedMove)) {
+            parsedMoves.push(matchedMove);
+          }
         }
       }
     }
 
     // Fill moves up to 4 from legalMoves if fewer than 4 provided
     while (parsedMoves.length < 4) {
-      const fallback =
-        matchedSpecies.legalMoves.find((m) => !parsedMoves.includes(m)) || 'Protect';
-      parsedMoves.push(fallback);
+      const fallback = matchedSpecies.legalMoves.find((m) => !parsedMoves.includes(m));
+      if (!fallback) {
+        parsedMoves.push('');
+      } else {
+        parsedMoves.push(fallback);
+      }
     }
 
     if (matchedSpecies.isMega && matchedSpecies.requiredItem) {

@@ -32,6 +32,73 @@ const DEFAULT_FIELD: FieldState = {
   rightSide: { ...EMPTY_SIDE },
 };
 
+function sanitizeStoredBuild(
+  raw: unknown,
+  speciesMap: Map<string, SpeciesData>,
+  uid: string
+): PokemonBuild | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Partial<PokemonBuild>;
+  if (typeof obj.speciesId !== 'string') return null;
+  const spData = speciesMap.get(obj.speciesId);
+  if (!spData) return null;
+
+  const fallback = createBuildFromSpecies(spData, uid);
+  const spObj = obj.sp && typeof obj.sp === 'object' ? obj.sp : fallback.sp;
+  const stObj =
+    obj.stages && typeof obj.stages === 'object' ? obj.stages : fallback.stages;
+  const numOr = (val: unknown, def: number) =>
+    typeof val === 'number' && Number.isFinite(val) ? val : def;
+
+  const rawMoves = Array.isArray(obj.moves) ? obj.moves : fallback.moves;
+  const moves: [string, string, string, string] = [
+    typeof rawMoves[0] === 'string' ? rawMoves[0] : fallback.moves[0],
+    typeof rawMoves[1] === 'string' ? rawMoves[1] : fallback.moves[1],
+    typeof rawMoves[2] === 'string' ? rawMoves[2] : fallback.moves[2],
+    typeof rawMoves[3] === 'string' ? rawMoves[3] : fallback.moves[3],
+  ];
+
+  const validStatus =
+    obj.status === 'Burn' || obj.status === 'Poison' || obj.status === 'Paralysis'
+      ? obj.status
+      : 'None';
+
+  const activeMoveIndex =
+    typeof obj.activeMoveIndex === 'number' &&
+    obj.activeMoveIndex >= 0 &&
+    obj.activeMoveIndex < 4 &&
+    Boolean(moves[obj.activeMoveIndex])
+      ? obj.activeMoveIndex
+      : null;
+
+  return {
+    uid,
+    speciesId: spData.id,
+    item: typeof obj.item === 'string' ? obj.item : fallback.item,
+    ability: typeof obj.ability === 'string' ? obj.ability : fallback.ability,
+    nature: typeof obj.nature === 'string' ? obj.nature : fallback.nature,
+    sp: {
+      hp: numOr(spObj.hp, fallback.sp.hp),
+      atk: numOr(spObj.atk, fallback.sp.atk),
+      def: numOr(spObj.def, fallback.sp.def),
+      spa: numOr(spObj.spa, fallback.sp.spa),
+      spd: numOr(spObj.spd, fallback.sp.spd),
+      spe: numOr(spObj.spe, fallback.sp.spe),
+    },
+    stages: {
+      atk: numOr(stObj.atk, 0),
+      def: numOr(stObj.def, 0),
+      spa: numOr(stObj.spa, 0),
+      spd: numOr(stObj.spd, 0),
+      spe: numOr(stObj.spe, 0),
+    },
+    hpPercent: Math.max(1, Math.min(100, Math.round(numOr(obj.hpPercent, 100)))),
+    status: validStatus,
+    moves,
+    activeMoveIndex,
+  };
+}
+
 export const App: React.FC = () => {
   const speciesMap = useMemo(
     () => new Map(speciesList.map((s) => [s.id, s])),
@@ -53,8 +120,12 @@ export const App: React.FC = () => {
     try {
       const saved = localStorage.getItem(STORAGE_LEFT_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as PokemonBuild;
-        if (parsed && speciesMap.has(parsed.speciesId)) return parsed;
+        const sanitized = sanitizeStoredBuild(
+          JSON.parse(saved),
+          speciesMap,
+          'left-pokemon'
+        );
+        if (sanitized) return sanitized;
       }
     } catch {
       // Fallback to default build when storage is unavailable
@@ -67,8 +138,12 @@ export const App: React.FC = () => {
     try {
       const saved = localStorage.getItem(STORAGE_RIGHT_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as PokemonBuild;
-        if (parsed && speciesMap.has(parsed.speciesId)) return parsed;
+        const sanitized = sanitizeStoredBuild(
+          JSON.parse(saved),
+          speciesMap,
+          'right-pokemon'
+        );
+        if (sanitized) return sanitized;
       }
     } catch {
       // Fallback to default build when storage is unavailable
@@ -100,7 +175,7 @@ export const App: React.FC = () => {
 
   const handleImportPaste = (paste: string): boolean => {
     if (!modalState) return false;
-    const parsed = parseShowdownPaste(paste, speciesList);
+    const parsed = parseShowdownPaste(paste, speciesList, itemsList);
     if (parsed.length === 0) return false;
 
     if (modalState.side === 'left') {
@@ -152,7 +227,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <footer className="h-7 shrink-0 border-t border-white/[0.07] bg-[#0B0C0E] px-4 sm:px-5 flex items-center justify-between text-[12px] text-[#A6AAB4]">
+      <footer className="min-h-7 py-1 shrink-0 border-t border-white/[0.07] bg-[#0B0C0E] px-4 sm:px-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 text-[11px] sm:text-[12px] text-[#A6AAB4]">
         <span>Pokémon Champions Reg M-D (Lv. 50 SP: Max 32 per stat, 66 total)</span>
         <span className="tabular-nums">{speciesList.length} Official Roster Entries</span>
       </footer>

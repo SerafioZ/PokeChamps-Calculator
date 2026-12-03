@@ -88,7 +88,7 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
         continue;
       }
 
-      if (mv.category === 'Status' || mv.basePower === 0) support.push(mv);
+      if (mv.category === 'Status') support.push(mv);
       else if (species.types.includes(effType)) stab.push(mv);
       else coverage.push(mv);
     }
@@ -97,6 +97,7 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
   }, [species, ability, movesMap, query]);
 
   const currentMove = movesMap.get(selectedMoveName);
+  const hasMove = Boolean(selectedMoveName && currentMove);
   const currentEffType = currentMove ? getEffectiveMoveType(currentMove) : 'Normal';
   const totalMatches =
     groupedMoves.stab.length + groupedMoves.coverage.length + groupedMoves.support.length;
@@ -120,15 +121,24 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
     <div ref={containerRef} className="relative flex items-center gap-2">
       <button
         type="button"
+        disabled={!hasMove}
         onClick={onSelectActive}
-        title={isActiveMove ? 'Click to unselect active move' : 'Click to select as active move'}
+        title={
+          !hasMove
+            ? 'Empty move slot'
+            : isActiveMove
+            ? 'Click to unselect active move'
+            : 'Click to select as active move'
+        }
         aria-label={
-          isActiveMove
+          !hasMove
+            ? `Empty move slot ${slotIndex + 1}`
+            : isActiveMove
             ? `Unselect move ${slotIndex + 1} (${selectedMoveName})`
             : `Select move ${slotIndex + 1} (${selectedMoveName}) as active attack`
         }
         aria-pressed={isActiveMove}
-        className={`w-[18px] h-[18px] rounded-[5px] border flex items-center justify-center shrink-0 transition-colors ${
+        className={`w-[18px] h-[18px] rounded-[5px] border flex items-center justify-center shrink-0 transition-colors disabled:opacity-40 ${
           isActiveMove
             ? 'border-[#F4F4F5] bg-[#F4F4F5]'
             : 'border-[#6E7485] bg-[#1B1E24] hover:border-[#A6AAB4]'
@@ -140,7 +150,7 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
       <button
         type="button"
         aria-expanded={open}
-        aria-label={`Choose move ${slotIndex + 1}, currently ${selectedMoveName}`}
+        aria-label={`Choose move ${slotIndex + 1}, currently ${selectedMoveName || 'empty'}`}
         onMouseEnter={(e) => showMoveTooltip(e.currentTarget)}
         onMouseLeave={() => setHoverTip(null)}
         onFocus={(e) => showMoveTooltip(e.currentTarget)}
@@ -159,15 +169,25 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
             : 'bg-[#1B1E24] border-white/[0.07] hover:bg-[#22262E] text-[#E4E4E7]'
         }`}
       >
-        <span className="truncate">{selectedMoveName}</span>
+        <span className={`truncate ${!hasMove ? 'text-[#8F94A0]' : ''}`}>
+          {selectedMoveName || '(Empty)'}
+        </span>
         <div className="flex items-center gap-2 shrink-0 tabular-nums">
-          <span
-            className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${TYPE_BADGE_CLASSES[currentEffType]}`}
-          >
-            {currentEffType}
-          </span>
+          {hasMove && (
+            <span
+              className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${TYPE_BADGE_CLASSES[currentEffType]}`}
+            >
+              {currentEffType}
+            </span>
+          )}
           <span className="w-8 text-right text-[12px] text-[#A6AAB4]">
-            {currentMove && currentMove.basePower > 0 ? currentMove.basePower : '-'}
+            {currentMove
+              ? currentMove.basePower > 0
+                ? currentMove.basePower
+                : currentMove.category === 'Status'
+                ? '-'
+                : 'Var.'
+              : '-'}
           </span>
           <svg
             aria-hidden="true"
@@ -301,7 +321,11 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
                             selected ? 'text-[#E4E4E7]' : 'text-[#A6AAB4]'
                           }`}
                         >
-                          {mv.basePower > 0 ? `${mv.basePower} BP` : 'Status'}
+                          {mv.basePower > 0
+                            ? `${mv.basePower} BP`
+                            : mv.category === 'Status'
+                            ? 'Status'
+                            : 'Var.'}
                         </span>
                       </button>
                     );

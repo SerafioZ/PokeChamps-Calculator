@@ -14,7 +14,7 @@ import {
 } from '../utils/damageEngine';
 import { calcActualStat, calcEffectiveSpeed } from '../utils/statEngine';
 import { getOffensiveKOBadgeClass, TYPE_BADGE_CLASSES } from '../utils/typeColors';
-import { FieldWidget } from './FieldWidget';
+import { EMPTY_SIDE, FieldWidget } from './FieldWidget';
 import { PokemonEditor } from './PokemonEditor';
 import { PokemonSprite } from './PokemonSprite';
 
@@ -82,7 +82,9 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
     currentField: FieldState
   ) => {
     const nextMoveName = getActiveMoveName(nextBuild);
-    if (prevMoveName === nextMoveName) return;
+    const mv = nextMoveName ? movesMap.get(nextMoveName) : undefined;
+    const isExpandingForce = mv?.id === 'expandingforce';
+    if (prevMoveName === nextMoveName && !isExpandingForce) return;
 
     if (!nextMoveName) {
       onChangeField({
@@ -96,11 +98,18 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
       return;
     }
 
-    const mv = movesMap.get(nextMoveName);
     const nextSpecies = speciesMap.get(nextBuild.speciesId) ?? speciesList[0];
     const isSpread = mv
       ? isMoveSpreadInContext(mv, nextSpecies, nextBuild, currentField.terrain)
       : false;
+
+    if (
+      prevMoveName === nextMoveName &&
+      currentField[sideKey].isDoubles === isSpread &&
+      Boolean(currentField[sideKey].autoSingleFromMove) === !isSpread
+    ) {
+      return;
+    }
 
     onChangeField({
       ...currentField,
@@ -109,6 +118,30 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
         isDoubles: isSpread,
         autoSingleFromMove: !isSpread,
       },
+    });
+  };
+
+  const handleResetField = () => {
+    const makeResetSide = (
+      moveName: string | null,
+      sp: SpeciesData,
+      build: PokemonBuild
+    ) => {
+      if (!moveName) return { ...EMPTY_SIDE };
+      const mv = movesMap.get(moveName);
+      const isSpread = mv ? isMoveSpreadInContext(mv, sp, build, 'None') : false;
+      return {
+        ...EMPTY_SIDE,
+        isDoubles: isSpread,
+        autoSingleFromMove: !isSpread,
+      };
+    };
+
+    onChangeField({
+      weather: 'None',
+      terrain: 'None',
+      leftSide: makeResetSide(leftSelectedMoveName, leftSpecies, leftBuild),
+      rightSide: makeResetSide(rightSelectedMoveName, rightSpecies, rightBuild),
     });
   };
 
@@ -287,8 +320,8 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
           hasIncomingAttack ? 'justify-between gap-2.5' : 'justify-center gap-3'
         }`}
       >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <PokemonSprite species={defenderSpecies} size="md" priority />
             {!hasIncomingAttack && (
               <span className="text-[14px] font-bold text-[#F4F4F5] truncate">
@@ -445,7 +478,11 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
       </div>
 
       <div className="shrink-0">
-        <FieldWidget field={field} onChangeField={handleFieldChange} />
+        <FieldWidget
+          field={field}
+          onChangeField={handleFieldChange}
+          onResetField={handleResetField}
+        />
       </div>
     </div>
   );

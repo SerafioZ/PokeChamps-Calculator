@@ -4,6 +4,7 @@ import { FieldState, SideConditions, Terrain, Weather } from '../types/pokemon';
 interface FieldWidgetProps {
   field: FieldState;
   onChangeField: (next: FieldState) => void;
+  onResetField?: () => void;
 }
 
 const WEATHERS: Exclude<Weather, 'None'>[] = ['Sun', 'Rain', 'Sand', 'Snow'];
@@ -69,7 +70,11 @@ function isSideModifiedFromDefault(s: SideConditions): boolean {
   );
 }
 
-export const FieldWidget: React.FC<FieldWidgetProps> = ({ field, onChangeField }) => {
+export const FieldWidget: React.FC<FieldWidgetProps> = ({
+  field,
+  onChangeField,
+  onResetField,
+}) => {
   const toggleWeather = (w: Exclude<Weather, 'None'>) => {
     onChangeField({ ...field, weather: field.weather === w ? 'None' : w });
   };
@@ -99,6 +104,10 @@ export const FieldWidget: React.FC<FieldWidgetProps> = ({ field, onChangeField }
     isSideModifiedFromDefault(field.rightSide);
 
   const resetField = () => {
+    if (onResetField) {
+      onResetField();
+      return;
+    }
     onChangeField({
       weather: 'None',
       terrain: 'None',
