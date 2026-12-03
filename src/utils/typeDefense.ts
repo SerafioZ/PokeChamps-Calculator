@@ -45,6 +45,7 @@ export const TYPE_CHART: Record<PokemonType, Partial<Record<PokemonType, number>
 export type DefensiveAbilityId =
   | 'None'
   | 'Levitate'
+  | 'Eelevate'
   | 'Flash Fire'
   | 'Well-Baked Body'
   | 'Earth Eater'
@@ -82,6 +83,12 @@ export const DEFENSIVE_ABILITIES: DefensiveAbilityOption[] = [
     id: 'Levitate',
     group: 'Immunities',
     summary: 'Immune to Ground-type moves (0x).',
+    typeMultipliers: { Ground: 0 },
+  },
+  {
+    id: 'Eelevate',
+    group: 'Immunities',
+    summary: 'Immune to Ground-type moves (0x) and raises highest stat on KO.',
     typeMultipliers: { Ground: 0 },
   },
   {

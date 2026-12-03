@@ -62,8 +62,12 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
   const leftSpecies = speciesMap.get(leftBuild.speciesId) ?? speciesList[0];
   const rightSpecies = speciesMap.get(rightBuild.speciesId) ?? speciesList[0];
 
-  const leftSpeed = calcEffectiveSpeed(leftSpecies, leftBuild, field);
-  const rightSpeed = calcEffectiveSpeed(rightSpecies, rightBuild, field);
+  const speedField: FieldState =
+    leftBuild.ability === 'Cloud Nine' || rightBuild.ability === 'Cloud Nine'
+      ? { ...field, weather: 'None' }
+      : field;
+  const leftSpeed = calcEffectiveSpeed(leftSpecies, leftBuild, speedField);
+  const rightSpeed = calcEffectiveSpeed(rightSpecies, rightBuild, speedField);
 
   const getActiveMoveName = (build: PokemonBuild): string | null =>
     build.activeMoveIndex !== null &&

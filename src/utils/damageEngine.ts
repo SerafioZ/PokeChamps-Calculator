@@ -127,16 +127,14 @@ const BITING_MOVE_IDS = new Set([
 
 const PUNCHING_MOVE_IDS = new Set([
   'bulletpunch',
-  'closecombat', // excluded below, kept strict to canonical punches
   'cometpunch',
-  'dizzyPunch'.toLowerCase(),
+  'dizzypunch',
   'doubleironbash',
   'drainpunch',
   'dynamicpunch',
   'firepunch',
   'focuspunch',
   'hammerarm',
-  'headlongrush',
   'icehammer',
   'icepunch',
   'jetpunch',
@@ -152,7 +150,6 @@ const PUNCHING_MOVE_IDS = new Set([
   'thunderpunch',
   'wickedblow',
 ]);
-PUNCHING_MOVE_IDS.delete('closecombat');
 
 const PULSE_MOVE_IDS = new Set([
   'aurasphere',
@@ -164,32 +161,89 @@ const PULSE_MOVE_IDS = new Set([
   'waterpulse',
 ]);
 
+const BULLET_MOVE_IDS = new Set([
+  'acidspray',
+  'aurasphere',
+  'bulletseed',
+  'electroball',
+  'energyball',
+  'focusblast',
+  'gyroball',
+  'pollenpuff',
+  'pyroball',
+  'rockblast',
+  'seedbomb',
+  'shadowball',
+  'sludgebomb',
+  'syrupbomb',
+  'weatherball',
+  'zapcannon',
+]);
+
+const SCREEN_BREAK_MOVE_IDS = new Set([
+  'brickbreak',
+  'psychicfangs',
+  'ragingbull',
+]);
+
+const DAMP_BLOCKED_MOVE_IDS = new Set([
+  'explosion',
+  'mistyexplosion',
+  'selfdestruct',
+]);
+
+const OHKO_MOVE_IDS = new Set([
+  'fissure',
+  'guillotine',
+  'horndrill',
+  'sheercold',
+]);
+
 const EXTRA_SHEER_FORCE_IDS = new Set([
-  'ceaselessedge',
+  'aurawheel',
+  'axekick',
+  'barbbarrage',
   'chatter',
   'direclaw',
+  'eeriespell',
   'esperwing',
-  'jetpunch',
+  'gravapple',
+  'mortalspin',
   'mountaingale',
   'mysticalpower',
-  'orderup',
+  'psychicnoise',
   'psyshieldbash',
+  'rapidspin',
+  'saltcure',
   'secretpower',
+  'shellsidearm',
+  'shellsidearm_phys',
+  'shellsidearm_spec',
+  'sparklingaria',
   'spiritshackle',
-  'stoneaxe',
+  'syrupbomb',
+  'throatchop',
   'triattack',
   'triplearrows',
+]);
+
+const CRASH_RECOIL_MOVE_IDS = new Set([
+  'axekick',
+  'highjumpkick',
+  'jumpkick',
+  'supercellslam',
 ]);
 
 function hasSheerForceBoost(move: MoveData): boolean {
   if (EXTRA_SHEER_FORCE_IDS.has(move.id)) return true;
   const desc = move.description ?? '';
-  return /\d+%\s*(?:chance\s+to|flinch|confuse|burn|paralyz|freez|poison)/i.test(desc);
+  return /\d+%\s*(?:chance\s+to|flinch|confus|burn|paralyz|freez|poison|psn)/i.test(desc);
 }
 
 function hasRecoilOrCrashBoost(move: MoveData): boolean {
+  if (CRASH_RECOIL_MOVE_IDS.has(move.id)) return true;
   const desc = move.description ?? '';
-  return /recoil|if it misses, user hurts itself/i.test(desc);
+  return /recoil|if (?:it )?miss/i.test(desc);
 }
 
 function pokeRound(num: number): number {
@@ -208,8 +262,8 @@ export function getCurrentHPFromPercent(maxHP: number, hpPercent?: number): numb
 
 export function isGrounded(species: SpeciesData, build: PokemonBuild): boolean {
   if (species.types.includes('Flying')) return false;
-  if (build.ability === 'Levitate') return false;
-  if (build.item === 'Air Balloon') return false;
+  if (build.ability === 'Levitate' || build.ability === 'Eelevate') return false;
+  if (build.ability !== 'Klutz' && build.item === 'Air Balloon') return false;
   return true;
 }
 
@@ -242,10 +296,18 @@ export function getTypeEffectiveness(
       continue;
     }
     if (ignoresGhostImmunity && defType === 'Ghost') {
+      if (moveId === 'flyingpress') {
+        const flyVal = TYPE_CHART.Flying?.[defType];
+        if (flyVal !== undefined) mult *= flyVal;
+      }
       continue;
     }
     const chartVal = TYPE_CHART[moveType]?.[defType];
     if (chartVal !== undefined) mult *= chartVal;
+    if (moveId === 'flyingpress') {
+      const flyVal = TYPE_CHART.Flying?.[defType];
+      if (flyVal !== undefined) mult *= flyVal;
+    }
   }
   return mult;
 }
@@ -329,14 +391,38 @@ export function calculateMoveDamage(params: {
     defenderBuild.hpPercent
   );
 
+  const ignoresDefenderAbility =
+    attackerBuild.ability === 'Mold Breaker' ||
+    attackerBuild.ability === 'Teravolt' ||
+    attackerBuild.ability === 'Turboblaze';
+  const defAbility = ignoresDefenderAbility ? '' : defenderBuild.ability;
+  const cloudNineActive =
+    attackerBuild.ability === 'Cloud Nine' || defenderBuild.ability === 'Cloud Nine';
+  const effectiveFieldWeather = cloudNineActive ? 'None' : field.weather;
+  const attackWeather =
+    attackerBuild.ability === 'Mega Sol' && !cloudNineActive
+      ? 'Sun'
+      : effectiveFieldWeather;
+  const effectiveSpeedField: FieldState = cloudNineActive
+    ? { ...field, weather: 'None' }
+    : field;
+  const attackerEffectiveItem =
+    attackerBuild.ability === 'Klutz' ? '(No Item)' : attackerBuild.item;
+  const defenderEffectiveItem =
+    defenderBuild.ability === 'Klutz' ? '(No Item)' : defenderBuild.item;
+
+  let attackerWeight = attackerSpecies.weightKg ?? 50;
+  if (attackerBuild.ability === 'Heavy Metal') attackerWeight *= 2;
+  else if (attackerBuild.ability === 'Light Metal') attackerWeight *= 0.5;
+
+  let defenderWeight = defenderSpecies.weightKg ?? 50;
+  if (defAbility === 'Heavy Metal') defenderWeight *= 2;
+  else if (defAbility === 'Light Metal') defenderWeight *= 0.5;
+
   // Current HP slider drives HP-ratio Base Power & HP/Status abilities only;
   // damage %, remaining HP, and KO odds always evaluate against defenderMaxHP.
   let initialBP =
-    computeWeightBP(
-      move.id,
-      attackerSpecies.weightKg ?? 50,
-      defenderSpecies.weightKg ?? 50
-    ) ?? move.basePower;
+    computeWeightBP(move.id, attackerWeight, defenderWeight) ?? move.basePower;
 
   if (move.id === 'eruption' || move.id === 'waterspout' || move.id === 'dragonenergy') {
     initialBP = Math.max(1, Math.floor((150 * attackerCurrentHP) / attackerMaxHP));
@@ -355,12 +441,12 @@ export function calculateMoveDamage(params: {
     );
     initialBP = 20 + 20 * positiveBoosts;
   } else if (move.id === 'gyroball') {
-    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, field);
-    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, field);
+    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, effectiveSpeedField);
+    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, effectiveSpeedField);
     initialBP = Math.min(150, Math.max(1, Math.floor((25 * targetSpe) / Math.max(1, userSpe)) + 1));
   } else if (move.id === 'electroball') {
-    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, field);
-    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, field);
+    const userSpe = calcEffectiveSpeed(attackerSpecies, attackerBuild, effectiveSpeedField);
+    const targetSpe = calcEffectiveSpeed(defenderSpecies, defenderBuild, effectiveSpeedField);
     const ratio = userSpe / Math.max(1, targetSpe);
     if (ratio >= 4) initialBP = 150;
     else if (ratio >= 3) initialBP = 120;
@@ -495,61 +581,85 @@ export function calculateMoveDamage(params: {
     return physRes.highRoll > specRes.highRoll ? physRes : specRes;
   }
 
+  if (OHKO_MOVE_IDS.has(move.id)) {
+    if (defAbility === 'Sturdy') {
+      return makeFixedDamageResult(0, 'Immune', 'Blocked (Sturdy)', move.type, 0);
+    }
+    if (move.id === 'sheercold' && defenderSpecies.types.includes('Ice')) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (Ice-type)', move.type, 0);
+    }
+    if (
+      move.id === 'fissure' &&
+      (defenderSpecies.types.includes('Flying') ||
+        defAbility === 'Levitate' ||
+        defAbility === 'Eelevate' ||
+        defAbility === 'Earth Eater' ||
+        defenderEffectiveItem === 'Air Balloon')
+    ) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    const eff = getTypeEffectiveness(
+      move.type,
+      defenderSpecies.types,
+      move.id,
+      attackerBuild.ability
+    );
+    if (eff === 0) {
+      return makeFixedDamageResult(0, 'Immune', 'Immune (0x)', move.type, 0);
+    }
+    return makeFixedDamageResult(0, 'Status', 'OHKO Move (30% acc)', move.type, 1);
+  }
+
   if (move.category === 'Status' || initialBP === 0) {
-    return {
-      moveName: move.name,
-      effectiveType: move.type,
-      category: move.category,
-      effectiveBP: 0,
-      isSpreadApplied: false,
-      isCriticalHit: false,
-      typeEffectiveness: 1,
-      defenderMaxHP,
-      defenderCurrentHP,
-      rolls: Array(16).fill(0),
-      lowRoll: 0,
-      midRoll: 0,
-      highRoll: 0,
-      lowPercent: 0,
-      midPercent: 0,
-      highPercent: 0,
-      koBadge: 'Status',
-      koDetail: 'Status Move',
-    };
+    return makeFixedDamageResult(
+      0,
+      'Status',
+      move.category === 'Status' ? 'Status Move' : 'Variable / Reactive Move',
+      move.type,
+      1
+    );
   }
 
   const attackerGrounded = isGrounded(attackerSpecies, attackerBuild);
   const defenderGrounded = isGrounded(defenderSpecies, defenderBuild);
 
   let effectiveType: PokemonType = move.type;
+  if (move.id === 'ragingbull') {
+    if (attackerSpecies.id === 'taurospaldeacombat') effectiveType = 'Fighting';
+    else if (attackerSpecies.id === 'taurospaldeablaze') effectiveType = 'Fire';
+    else if (attackerSpecies.id === 'taurospaldeaaqua') effectiveType = 'Water';
+  } else if (move.id === 'aurawheel' && attackerSpecies.id === 'morpekohangry') {
+    effectiveType = 'Dark';
+  }
+
   let baseBP = initialBP;
   let moveIsSpread = Boolean(move.isSpread || FALLBACK_SPREAD_MOVE_IDS.has(move.id));
   let priority = move.priority ?? 0;
 
   const attackerHasBurn =
     attackerBuild.status === 'Burn' ||
-    (attackerBuild.status === 'None' && attackerBuild.item === 'Flame Orb');
+    (attackerBuild.status === 'None' && attackerEffectiveItem === 'Flame Orb');
   const attackerHasPoison =
     attackerBuild.status === 'Poison' ||
-    (attackerBuild.status === 'None' && attackerBuild.item === 'Toxic Orb');
+    (attackerBuild.status === 'None' && attackerEffectiveItem === 'Toxic Orb');
   const attackerHasParalysis = attackerBuild.status === 'Paralysis';
   const attackerHasStatus = attackerHasBurn || attackerHasPoison || attackerHasParalysis;
 
   const defenderHasBurn =
     defenderBuild.status === 'Burn' ||
-    (defenderBuild.status === 'None' && defenderBuild.item === 'Flame Orb');
+    (defenderBuild.status === 'None' && defenderEffectiveItem === 'Flame Orb');
   const defenderHasPoison =
     defenderBuild.status === 'Poison' ||
-    (defenderBuild.status === 'None' && defenderBuild.item === 'Toxic Orb');
+    (defenderBuild.status === 'None' && defenderEffectiveItem === 'Toxic Orb');
   const defenderHasParalysis = defenderBuild.status === 'Paralysis';
   const defenderHasStatus = defenderHasBurn || defenderHasPoison || defenderHasParalysis;
 
-  if (move.id === 'weatherball' && field.weather !== 'None') {
+  if (move.id === 'weatherball' && attackWeather !== 'None') {
     baseBP = 100;
-    if (field.weather === 'Sun') effectiveType = 'Fire';
-    else if (field.weather === 'Rain') effectiveType = 'Water';
-    else if (field.weather === 'Sand') effectiveType = 'Rock';
-    else if (field.weather === 'Snow') effectiveType = 'Ice';
+    if (attackWeather === 'Sun') effectiveType = 'Fire';
+    else if (attackWeather === 'Rain') effectiveType = 'Water';
+    else if (attackWeather === 'Sand') effectiveType = 'Rock';
+    else if (attackWeather === 'Snow') effectiveType = 'Ice';
   } else if (move.id === 'terrainpulse' && field.terrain !== 'None' && attackerGrounded) {
     baseBP = 100;
     if (field.terrain === 'Electric') effectiveType = 'Electric';
@@ -586,6 +696,9 @@ export function calculateMoveDamage(params: {
   } else if (attackerBuild.ability === 'Galvanize' && effectiveType === 'Normal') {
     effectiveType = 'Electric';
     ateBoost = true;
+  } else if (attackerBuild.ability === 'Dragonize' && effectiveType === 'Normal') {
+    effectiveType = 'Dragon';
+    ateBoost = true;
   } else if (attackerBuild.ability === 'Liquid Voice' && move.isSound) {
     effectiveType = 'Water';
   }
@@ -601,12 +714,6 @@ export function calculateMoveDamage(params: {
     priority += 1;
   }
 
-  const ignoresDefenderAbility =
-    attackerBuild.ability === 'Mold Breaker' ||
-    attackerBuild.ability === 'Teravolt' ||
-    attackerBuild.ability === 'Turboblaze';
-  const defAbility = ignoresDefenderAbility ? '' : defenderBuild.ability;
-
   let typeEffectiveness = getTypeEffectiveness(
     effectiveType,
     defenderSpecies.types,
@@ -615,9 +722,33 @@ export function calculateMoveDamage(params: {
   );
 
   let immunityReason = '';
-  if (effectiveType === 'Ground' && (defAbility === 'Levitate' || defenderBuild.item === 'Air Balloon' || defAbility === 'Earth Eater')) {
+  if (
+    DAMP_BLOCKED_MOVE_IDS.has(move.id) &&
+    (attackerBuild.ability === 'Damp' || defAbility === 'Damp')
+  ) {
     typeEffectiveness = 0;
-    immunityReason = `Immune (${defAbility === 'Levitate' || defAbility === 'Earth Eater' ? defAbility : 'Air Balloon'})`;
+    immunityReason = 'Blocked (Damp)';
+  } else if (defAbility === 'Soundproof' && move.isSound) {
+    typeEffectiveness = 0;
+    immunityReason = 'Immune (Soundproof)';
+  } else if (defAbility === 'Bulletproof' && BULLET_MOVE_IDS.has(move.id)) {
+    typeEffectiveness = 0;
+    immunityReason = 'Immune (Bulletproof)';
+  } else if (
+    effectiveType === 'Ground' &&
+    (defAbility === 'Levitate' ||
+      defAbility === 'Eelevate' ||
+      defenderEffectiveItem === 'Air Balloon' ||
+      defAbility === 'Earth Eater')
+  ) {
+    typeEffectiveness = 0;
+    immunityReason = `Immune (${
+      defAbility === 'Levitate' ||
+      defAbility === 'Eelevate' ||
+      defAbility === 'Earth Eater'
+        ? defAbility
+        : 'Air Balloon'
+    })`;
   } else if (effectiveType === 'Electric' && (defAbility === 'Lightning Rod' || defAbility === 'Volt Absorb' || defAbility === 'Motor Drive')) {
     typeEffectiveness = 0;
     immunityReason = `Immune (${defAbility})`;
@@ -669,13 +800,16 @@ export function calculateMoveDamage(params: {
     !critBlocked && Boolean(attackerSide.criticalHit || move.willCrit || mercilessCrit);
 
   let bpMod = 4096;
-  const attackerItem = itemsMap.get(attackerBuild.item);
-  const defenderItem = itemsMap.get(defenderBuild.item);
+  const attackerItem = itemsMap.get(attackerEffectiveItem);
+  const defenderItem = itemsMap.get(defenderEffectiveItem);
   const sheerForceActive =
     attackerBuild.ability === 'Sheer Force' && hasSheerForceBoost(move);
 
   const isPunchMove = PUNCHING_MOVE_IDS.has(move.id);
-  const punchGloveBlocksContact = attackerBuild.item === 'Punching Glove' && isPunchMove;
+  const punchGloveBlocksContact = attackerEffectiveItem === 'Punching Glove' && isPunchMove;
+  const makesContact = Boolean(
+    move.isContact && !punchGloveBlocksContact && attackerBuild.ability !== 'Long Reach'
+  );
 
   if (attackerBuild.ability === 'Technician' && baseBP <= 60) {
     bpMod = chainMod(bpMod, 6144);
@@ -683,7 +817,7 @@ export function calculateMoveDamage(params: {
   if (ateBoost) {
     bpMod = chainMod(bpMod, 4915);
   }
-  if (attackerBuild.ability === 'Tough Claws' && move.isContact && !punchGloveBlocksContact) {
+  if (attackerBuild.ability === 'Tough Claws' && makesContact) {
     bpMod = chainMod(bpMod, 5325);
   }
   if (sheerForceActive) {
@@ -723,12 +857,15 @@ export function calculateMoveDamage(params: {
   if (defAbility === 'Heatproof' && effectiveType === 'Fire') {
     bpMod = chainMod(bpMod, 2048);
   }
+  if (attackerBuild.ability === 'Steely Spirit' && effectiveType === 'Steel') {
+    bpMod = chainMod(bpMod, 6144);
+  }
   if (attackerBuild.ability === 'Reckless' && hasRecoilOrCrashBoost(move)) {
     bpMod = chainMod(bpMod, 4915);
   }
   if (
     attackerBuild.ability === 'Sand Force' &&
-    field.weather === 'Sand' &&
+    effectiveFieldWeather === 'Sand' &&
     (effectiveType === 'Rock' || effectiveType === 'Ground' || effectiveType === 'Steel')
   ) {
     bpMod = chainMod(bpMod, 5325);
@@ -746,7 +883,7 @@ export function calculateMoveDamage(params: {
   }
   if (
     (move.id === 'solarbeam' || move.id === 'solarblade') &&
-    (field.weather === 'Rain' || field.weather === 'Sand' || field.weather === 'Snow')
+    (attackWeather === 'Rain' || attackWeather === 'Sand' || attackWeather === 'Snow')
   ) {
     bpMod = chainMod(bpMod, 2048);
   }
@@ -756,10 +893,10 @@ export function calculateMoveDamage(params: {
   if (attackerItem?.boostType === effectiveType) {
     bpMod = chainMod(bpMod, 4915);
   }
-  if (attackerBuild.item === 'Muscle Band' && move.category === 'Physical') {
+  if (attackerEffectiveItem === 'Muscle Band' && move.category === 'Physical') {
     bpMod = chainMod(bpMod, 4505);
   }
-  if (attackerBuild.item === 'Wise Glasses' && move.category === 'Special') {
+  if (attackerEffectiveItem === 'Wise Glasses' && move.category === 'Special') {
     bpMod = chainMod(bpMod, 4505);
   }
   if (punchGloveBlocksContact) {
@@ -833,6 +970,9 @@ export function calculateMoveDamage(params: {
   if (attackerBuild.ability === 'Water Bubble' && effectiveType === 'Water') {
     atkMod = chainMod(atkMod, 8192);
   }
+  if (attackerBuild.ability === 'Fire Mane' && effectiveType === 'Fire') {
+    atkMod = chainMod(atkMod, 6144);
+  }
   if (
     atkStatKey === 'atk' &&
     attackerBuild.ability === 'Guts' &&
@@ -877,7 +1017,7 @@ export function calculateMoveDamage(params: {
   if (
     move.category === 'Special' &&
     attackerBuild.ability === 'Solar Power' &&
-    field.weather === 'Sun'
+    effectiveFieldWeather === 'Sun'
   ) {
     atkMod = chainMod(atkMod, 6144);
   }
@@ -893,20 +1033,20 @@ export function calculateMoveDamage(params: {
   if (defAbility === 'Purifying Salt' && effectiveType === 'Ghost') {
     atkMod = chainMod(atkMod, 2048);
   }
-  if (move.category === 'Physical' && !isFoulPlay && attackerBuild.item === 'Choice Band') {
+  if (move.category === 'Physical' && !isFoulPlay && attackerEffectiveItem === 'Choice Band') {
     atkMod = chainMod(atkMod, 6144);
   }
-  if (move.category === 'Special' && attackerBuild.item === 'Choice Specs') {
+  if (move.category === 'Special' && attackerEffectiveItem === 'Choice Specs') {
     atkMod = chainMod(atkMod, 6144);
   }
   if (
-    attackerBuild.item === 'Light Ball' &&
+    attackerEffectiveItem === 'Light Ball' &&
     (attackerSpecies.id === 'pikachu' || attackerSpecies.baseSpecies === 'Pikachu')
   ) {
     atkMod = chainMod(atkMod, 8192);
   }
   if (
-    attackerBuild.item === 'Thick Club' &&
+    attackerEffectiveItem === 'Thick Club' &&
     move.category === 'Physical' &&
     (attackerSpecies.id.startsWith('marowak') || attackerSpecies.id.startsWith('cubone'))
   ) {
@@ -928,10 +1068,10 @@ export function calculateMoveDamage(params: {
   if (isCriticalHit && defStage > 0) defStage = 0;
   let effectiveDef = applyStatStage(rawDef, defStage);
 
-  if (field.weather === 'Sand' && defStatKey === 'spd' && defenderSpecies.types.includes('Rock')) {
+  if (effectiveFieldWeather === 'Sand' && defStatKey === 'spd' && defenderSpecies.types.includes('Rock')) {
     effectiveDef = Math.floor(effectiveDef * 1.5);
   } else if (
-    field.weather === 'Snow' &&
+    effectiveFieldWeather === 'Snow' &&
     defStatKey === 'def' &&
     defenderSpecies.types.includes('Ice')
   ) {
@@ -941,6 +1081,13 @@ export function calculateMoveDamage(params: {
   let defMod = 4096;
   if (defStatKey === 'def' && defAbility === 'Fur Coat') {
     defMod = chainMod(defMod, 8192);
+  }
+  if (
+    defStatKey === 'def' &&
+    defAbility === 'Grass Pelt' &&
+    field.terrain === 'Grassy'
+  ) {
+    defMod = chainMod(defMod, 6144);
   }
   if (
     defStatKey === 'def' &&
@@ -963,10 +1110,10 @@ export function calculateMoveDamage(params: {
   ) {
     defMod = chainMod(defMod, 3072);
   }
-  if (defStatKey === 'spd' && defenderBuild.item === 'Assault Vest') {
+  if (defStatKey === 'spd' && defenderEffectiveItem === 'Assault Vest') {
     defMod = chainMod(defMod, 6144);
   }
-  if (defenderBuild.item === 'Eviolite' && defenderSpecies.notFullyEvolved) {
+  if (defenderEffectiveItem === 'Eviolite' && defenderSpecies.notFullyEvolved) {
     defMod = chainMod(defMod, 6144);
   }
   effectiveDef = Math.max(1, pokeRound((effectiveDef * defMod) / 4096));
@@ -977,10 +1124,10 @@ export function calculateMoveDamage(params: {
     if (isSpreadApplied) {
       bd = pokeRound((bd * 3072) / 4096);
     }
-    if (field.weather === 'Sun') {
+    if (attackWeather === 'Sun') {
       if (effectiveType === 'Fire') bd = pokeRound((bd * 6144) / 4096);
       else if (effectiveType === 'Water') bd = pokeRound((bd * 2048) / 4096);
-    } else if (field.weather === 'Rain') {
+    } else if (attackWeather === 'Rain') {
       if (effectiveType === 'Water') bd = pokeRound((bd * 6144) / 4096);
       else if (effectiveType === 'Fire') bd = pokeRound((bd * 2048) / 4096);
     }
@@ -1009,7 +1156,8 @@ export function calculateMoveDamage(params: {
   const defenderUsesDoublesScreens = Boolean(
     defenderSide.isDoubles || defenderSide.autoSingleFromMove
   );
-  if (!isCriticalHit && attackerBuild.ability !== 'Infiltrator') {
+  const breaksScreens = SCREEN_BREAK_MOVE_IDS.has(move.id);
+  if (!isCriticalHit && attackerBuild.ability !== 'Infiltrator' && !breaksScreens) {
     if (
       move.category === 'Physical' &&
       (defenderSide.reflect || defenderSide.auroraVeil)
@@ -1033,7 +1181,10 @@ export function calculateMoveDamage(params: {
   if (move.category === 'Special' && defAbility === 'Ice Scales') {
     finalMod = chainMod(finalMod, 2048);
   }
-  if (defAbility === 'Fluffy' && move.isContact && !punchGloveBlocksContact) {
+  if (defAbility === 'Fluffy' && makesContact) {
+    finalMod = chainMod(finalMod, 2048);
+  }
+  if (defAbility === 'Aura Guard' && makesContact) {
     finalMod = chainMod(finalMod, 2048);
   }
   if (defAbility === 'Fluffy' && effectiveType === 'Fire') {
@@ -1059,10 +1210,10 @@ export function calculateMoveDamage(params: {
   if (typeEffectiveness > 1 && attackerBuild.ability === 'Neuroforce') {
     finalMod = chainMod(finalMod, 5120);
   }
-  if (attackerBuild.item === 'Expert Belt' && typeEffectiveness > 1) {
+  if (attackerEffectiveItem === 'Expert Belt' && typeEffectiveness > 1) {
     finalMod = chainMod(finalMod, 4915);
   }
-  if (attackerBuild.item === 'Life Orb') {
+  if (attackerEffectiveItem === 'Life Orb') {
     finalMod = chainMod(finalMod, 5324);
   }
   if (typeEffectiveness > 1 && defenderItem?.resistType === effectiveType) {

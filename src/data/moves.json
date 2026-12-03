@@ -451,7 +451,7 @@
     "name": "Bone Rush",
     "type": "Ground",
     "category": "Physical",
-    "basePower": 25,
+    "basePower": 30,
     "hits": 4,
     "description": "Hits 2-5 times in one turn.",
     "accuracy": 90

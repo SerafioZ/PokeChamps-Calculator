@@ -141,7 +141,8 @@ export function calcBuildEffectiveSpeed(
   const baseSpe = calcActualStat(species.baseStats.spe, build.sp.spe, 'spe', build.nature);
   let spe = applyStatStage(baseSpe, build.stages.spe);
 
-  if (build.item === 'Choice Scarf') {
+  const effectiveItem = build.ability === 'Klutz' ? '(No Item)' : build.item;
+  if (effectiveItem === 'Choice Scarf') {
     spe = Math.floor(spe * 1.5);
   }
   if (build.ability === 'Slow Start') {
@@ -150,8 +151,8 @@ export function calcBuildEffectiveSpeed(
 
   const hasAnyStatus =
     build.status !== 'None' ||
-    build.item === 'Flame Orb' ||
-    build.item === 'Toxic Orb';
+    effectiveItem === 'Flame Orb' ||
+    effectiveItem === 'Toxic Orb';
 
   if (build.ability === 'Quick Feet' && hasAnyStatus) {
     spe = Math.floor(spe * 1.5);

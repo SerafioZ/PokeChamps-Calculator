@@ -955,7 +955,7 @@ describe('v1.1.1 QA Bug Fixes (Moves, Abilities, Parser)', () => {
 
     expect(bodyPress.offensiveStat).toBe('def');
     expect(dragonDarts.hits).toBe(2);
-    expect(boneRush.basePower).toBe(25);
+    expect(boneRush.basePower).toBe(30); // Pokémon Champions buff: 25 -> 30 BP
 
     // Body Press scales with Def SP, NOT Atk SP
     const torkoalLowDef = {
@@ -1653,5 +1653,280 @@ describe('v1.1.1 QA Bug Fixes (Moves, Abilities, Parser)', () => {
     });
     expect(srNoTerrain.highRoll).toBe(0);
     expect(srNoTerrain.koDetail).toContain('No Terrain');
+  });
+
+  it('verifies Flying Press, Raging Bull, Aura Wheel, screen breakers, Champions Mega abilities, Soundproof/Bulletproof/Damp/Cloud Nine/Klutz/Heavy Metal, and smoke-tests all 520 moves', () => {
+    const hawlucha = speciesMap.get('hawlucha')!;
+    const taurosBlaze = speciesMap.get('taurospaldeablaze')!;
+    const morpekoHangry = speciesMap.get('morpekohangry')!;
+    const feraligatrMega = speciesMap.get('feraligatrmega')!;
+    const meganiumMega = speciesMap.get('meganiummega')!;
+    const pyroarMega = speciesMap.get('pyroarmega')!;
+    const eelektrossMega = speciesMap.get('eelektrossmega')!;
+    const lucarioMegaZ = speciesMap.get('lucariomegaz')!;
+    const kommoo = speciesMap.get('kommoo')!;
+    const swampert = speciesMap.get('swampert')!;
+    const garchomp = speciesMap.get('garchomp')!;
+    const dondozo = speciesMap.get('dondozo')!;
+    const aggron = speciesMap.get('aggron')!;
+    const emboar = speciesMap.get('emboar')!;
+    const garde = speciesMap.get('gardevoirmega')!;
+    const torkoal = speciesMap.get('torkoal')!;
+
+    // Flying Press: Fighting * Flying (2x vs Grass/Fighting, 1x vs Rock)
+    const fpVsGrass = calculateMoveDamage({
+      attackerSpecies: hawlucha,
+      attackerBuild: createBuildFromSpecies(hawlucha, 'fp1'),
+      defenderSpecies: meganiumMega,
+      defenderBuild: createBuildFromSpecies(meganiumMega, 'fp-m1'),
+      move: movesMap.get('Flying Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(fpVsGrass.typeEffectiveness).toBe(1); // Grass/Fairy -> Fight 0.5 * Fly 2 = 1x
+    const fpVsHawlucha = calculateMoveDamage({
+      attackerSpecies: hawlucha,
+      attackerBuild: createBuildFromSpecies(hawlucha, 'fp2'),
+      defenderSpecies: hawlucha,
+      defenderBuild: createBuildFromSpecies(hawlucha, 'fp-h2'),
+      move: movesMap.get('Flying Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(fpVsHawlucha.typeEffectiveness).toBe(1); // Fighting/Flying -> Fight 0.5 * Fly 2 = 1x
+
+    // Raging Bull uses Tauros-Paldea-Blaze Fire typing AND breaks Reflect before damage
+    const rbNoReflect = calculateMoveDamage({
+      attackerSpecies: taurosBlaze,
+      attackerBuild: { ...createBuildFromSpecies(taurosBlaze, 'rb1'), item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'rb-d1'),
+      move: movesMap.get('Raging Bull')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const rbReflect = calculateMoveDamage({
+      attackerSpecies: taurosBlaze,
+      attackerBuild: { ...createBuildFromSpecies(taurosBlaze, 'rb1'), item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'rb-d1'),
+      move: movesMap.get('Raging Bull')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: { ...EMPTY_SIDE, reflect: true },
+      itemsMap,
+    });
+    expect(rbNoReflect.effectiveType).toBe('Fire');
+    expect(rbReflect.highRoll).toBe(rbNoReflect.highRoll);
+
+    // Aura Wheel is Dark on Morpeko-Hangry
+    const awHangry = calculateMoveDamage({
+      attackerSpecies: morpekoHangry,
+      attackerBuild: createBuildFromSpecies(morpekoHangry, 'aw1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'aw-d1'),
+      move: movesMap.get('Aura Wheel')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(awHangry.effectiveType).toBe('Dark');
+
+    // Champions Megas: Dragonize, Mega Sol, Fire Mane, Eelevate, Aura Guard
+    const dragRes = calculateMoveDamage({
+      attackerSpecies: feraligatrMega,
+      attackerBuild: createBuildFromSpecies(feraligatrMega, 'drg1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'drg-d1'),
+      move: movesMap.get('Body Slam')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(dragRes.effectiveType).toBe('Dragon');
+    expect(dragRes.effectiveBP).toBe(102); // 85 * 1.2
+
+    const msWeatherBall = calculateMoveDamage({
+      attackerSpecies: meganiumMega,
+      attackerBuild: createBuildFromSpecies(meganiumMega, 'ms1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'ms-d1'),
+      move: movesMap.get('Weather Ball')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(msWeatherBall.effectiveType).toBe('Fire');
+    expect(msWeatherBall.effectiveBP).toBe(100);
+
+    const fmOn = calculateMoveDamage({
+      attackerSpecies: pyroarMega,
+      attackerBuild: createBuildFromSpecies(pyroarMega, 'fm1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'fm-d1'),
+      move: movesMap.get('Flamethrower')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fmOff = calculateMoveDamage({
+      attackerSpecies: pyroarMega,
+      attackerBuild: { ...createBuildFromSpecies(pyroarMega, 'fm2'), ability: 'Unnerve' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'fm-d1'),
+      move: movesMap.get('Flamethrower')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(fmOn.highRoll).toBeGreaterThan(fmOff.highRoll * 1.4);
+
+    const eqVsEelevate = calculateMoveDamage({
+      attackerSpecies: garchomp,
+      attackerBuild: createBuildFromSpecies(garchomp, 'ee1'),
+      defenderSpecies: eelektrossMega,
+      defenderBuild: createBuildFromSpecies(eelektrossMega, 'ee-d1'),
+      move: movesMap.get('Earthquake')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(eqVsEelevate.koBadge).toBe('Immune');
+    expect(calcDefensiveMultiplier('Ground', ['Electric'], 'Eelevate').multiplier).toBe(0);
+
+    const agOn = calculateMoveDamage({
+      attackerSpecies: garchomp,
+      attackerBuild: { ...createBuildFromSpecies(garchomp, 'ag1'), item: '(No Item)' },
+      defenderSpecies: lucarioMegaZ,
+      defenderBuild: createBuildFromSpecies(lucarioMegaZ, 'ag-d1'),
+      move: movesMap.get('Dragon Claw')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const agOff = calculateMoveDamage({
+      attackerSpecies: garchomp,
+      attackerBuild: { ...createBuildFromSpecies(garchomp, 'ag1'), item: '(No Item)' },
+      defenderSpecies: lucarioMegaZ,
+      defenderBuild: { ...createBuildFromSpecies(lucarioMegaZ, 'ag-d2'), ability: 'Inner Focus' },
+      move: movesMap.get('Dragon Claw')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(agOn.highRoll).toBeLessThan(agOff.highRoll * 0.6);
+
+    // Soundproof, Bulletproof, Damp, Reckless (High Jump Kick), Heavy Metal (Low Kick)
+    const soundBlocked = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'sp-a'),
+      defenderSpecies: kommoo,
+      defenderBuild: { ...createBuildFromSpecies(kommoo, 'sp-d'), ability: 'Soundproof' },
+      move: movesMap.get('Hyper Voice')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(soundBlocked.koDetail).toContain('Soundproof');
+
+    const bulletBlocked = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'bp-a'),
+      defenderSpecies: kommoo,
+      defenderBuild: { ...createBuildFromSpecies(kommoo, 'bp-d'), ability: 'Bulletproof' },
+      move: movesMap.get('Focus Blast')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(bulletBlocked.koDetail).toContain('Bulletproof');
+
+    const dampBlocked = calculateMoveDamage({
+      attackerSpecies: garde,
+      attackerBuild: createBuildFromSpecies(garde, 'dm-a'),
+      defenderSpecies: swampert,
+      defenderBuild: { ...createBuildFromSpecies(swampert, 'dm-d'), ability: 'Damp' },
+      move: movesMap.get('Misty Explosion')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(dampBlocked.koDetail).toContain('Damp');
+
+    const recklessHjk = calculateMoveDamage({
+      attackerSpecies: emboar,
+      attackerBuild: { ...createBuildFromSpecies(emboar, 'rk1'), ability: 'Reckless', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'rk-d'),
+      move: movesMap.get('High Jump Kick')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(recklessHjk.effectiveBP).toBe(156); // 130 * 1.2
+
+    const hsHeavyMetal = calculateMoveDamage({
+      attackerSpecies: aggron,
+      attackerBuild: { ...createBuildFromSpecies(aggron, 'hm1'), ability: 'Heavy Metal', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'hm-d'),
+      move: movesMap.get('Heavy Slam')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const hsSturdy = calculateMoveDamage({
+      attackerSpecies: aggron,
+      attackerBuild: { ...createBuildFromSpecies(aggron, 'hm2'), ability: 'Sturdy', item: '(No Item)' },
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'hm-d'),
+      move: movesMap.get('Heavy Slam')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(hsHeavyMetal.effectiveBP).toBeGreaterThan(hsSturdy.effectiveBP);
+
+    // Exhaustive smoke test across ALL 520 moves: zero crashes, zero NaN, valid bounds
+    const atkBuild = createBuildFromSpecies(torkoal, 'smoke-atk');
+    const defBuild = createBuildFromSpecies(dondozo, 'smoke-def');
+    for (const mv of movesList) {
+      const res = calculateMoveDamage({
+        attackerSpecies: torkoal,
+        attackerBuild: atkBuild,
+        defenderSpecies: dondozo,
+        defenderBuild: defBuild,
+        move: mv,
+        field: baseField,
+        attackerSide: EMPTY_SIDE,
+        defenderSide: EMPTY_SIDE,
+        itemsMap,
+      });
+      expect(res.rolls).toHaveLength(16);
+      expect(Number.isNaN(res.lowRoll), `NaN lowRoll for ${mv.name}`).toBe(false);
+      expect(Number.isNaN(res.highRoll), `NaN highRoll for ${mv.name}`).toBe(false);
+      expect(res.lowRoll, `Negative lowRoll for ${mv.name}`).toBeGreaterThanOrEqual(0);
+      expect(res.highRoll, `highRoll < lowRoll for ${mv.name}`).toBeGreaterThanOrEqual(res.lowRoll);
+    }
   });
 });

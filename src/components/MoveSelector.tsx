@@ -62,12 +62,22 @@ export const MoveSelector: React.FC<MoveSelectorProps> = ({
   }, [open]);
 
   const getEffectiveMoveType = (mv: MoveData): PokemonType => {
-    if (ability === 'Pixilate' && mv.type === 'Normal' && mv.category !== 'Status') return 'Fairy';
-    if (ability === 'Aerilate' && mv.type === 'Normal' && mv.category !== 'Status') return 'Flying';
-    if (ability === 'Refrigerate' && mv.type === 'Normal' && mv.category !== 'Status') return 'Ice';
-    if (ability === 'Galvanize' && mv.type === 'Normal' && mv.category !== 'Status') return 'Electric';
-    if (ability === 'Liquid Voice' && mv.isSound && mv.category !== 'Status') return 'Water';
-    return mv.type;
+    let t: PokemonType = mv.type;
+    if (mv.id === 'ragingbull') {
+      if (species.id === 'taurospaldeacombat') t = 'Fighting';
+      else if (species.id === 'taurospaldeablaze') t = 'Fire';
+      else if (species.id === 'taurospaldeaaqua') t = 'Water';
+    } else if (mv.id === 'aurawheel' && species.id === 'morpekohangry') {
+      t = 'Dark';
+    }
+    if (mv.category === 'Status') return t;
+    if (ability === 'Pixilate' && t === 'Normal') return 'Fairy';
+    if (ability === 'Aerilate' && t === 'Normal') return 'Flying';
+    if (ability === 'Refrigerate' && t === 'Normal') return 'Ice';
+    if (ability === 'Galvanize' && t === 'Normal') return 'Electric';
+    if (ability === 'Dragonize' && t === 'Normal') return 'Dragon';
+    if (ability === 'Liquid Voice' && mv.isSound) return 'Water';
+    return t;
   };
 
   const groupedMoves = useMemo(() => {
