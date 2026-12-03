@@ -1,4 +1,4 @@
-# PokéChamps Multi-Calc
+# PokeChamps Calc
 
 A Windows desktop calculator for Pokémon Champions VGC battles, built around the Level 50 Stat Points (SP) system and Mega Evolution mechanics.
 
