@@ -423,7 +423,7 @@ export const TypeCalculatorView: React.FC<TypeCalculatorViewProps> = ({
           </div>
 
           {/* Compact 4-Stat Defense Summary */}
-          <div className="grid grid-cols-4 gap-2 shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-4 gap-2 shrink-0">
             <div className="px-3 py-1.5 rounded-lg bg-[#1B1E24] border border-white/[0.07] text-center">
               <div className="text-[11px] font-medium text-[#A6AAB4]">Weak</div>
               <div className="text-[15px] font-bold tabular-nums text-[#6EE7B7]">

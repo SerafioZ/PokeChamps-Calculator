@@ -402,6 +402,18 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
             <div className="text-[13px] tabular-nums text-[#A6AAB4]">
               {incomingCalc.koDetail} (0 damage)
             </div>
+          ) : incomingCalc.effectiveBP === 0 &&
+            incomingCalc.lowRoll === incomingCalc.highRoll ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] tabular-nums text-[#A6AAB4]">
+              <span>
+                Fixed Damage:{' '}
+                <strong className="text-[#F4F4F5] font-semibold">
+                  {incomingCalc.lowRoll}
+                </strong>{' '}
+                ({incomingCalc.lowPercent}%)
+              </span>
+              <span className="text-[12px] text-[#8F94A0]">No random roll</span>
+            </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] tabular-nums text-[#A6AAB4]">
               <span>
@@ -451,7 +463,7 @@ export const DamageCalculatorView: React.FC<DamageCalculatorViewProps> = ({
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 flex-1 min-h-0 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 flex-1 shrink-0 items-stretch">
         <PokemonEditor
           title="Left Pokémon"
           build={leftBuild}

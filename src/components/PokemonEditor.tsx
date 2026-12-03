@@ -427,8 +427,8 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
       </div>
 
       {/* Middle Setup Grid: Left (Pokemon, Item, Ability, HP%) | Right (4 Moves) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
-        <div className="md:col-span-6 space-y-2.5">
+      <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-1 xl:grid-cols-12 gap-3.5 items-start">
+        <div className="md:col-span-6 lg:col-span-1 xl:col-span-6 space-y-2.5">
           <div className="flex items-center gap-3">
             <div className="relative flex items-center justify-center shrink-0">
               <div
@@ -830,7 +830,7 @@ export const PokemonEditor: React.FC<PokemonEditorProps> = ({
         </div>
 
         {/* Right 6 cols: 4 Legal Moves */}
-        <div className="md:col-span-6 space-y-1.5">
+        <div className="md:col-span-6 lg:col-span-1 xl:col-span-6 space-y-1.5">
           <div className="flex items-center justify-between text-[12px] font-medium text-[#A6AAB4] px-1">
             <span className="pl-6">Moves</span>
             <span className="pr-5">Type / BP</span>

@@ -184,7 +184,7 @@ export const PokemonDatabaseView: React.FC<PokemonDatabaseViewProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Pokémon or ability..."
-            className="w-64 px-3 py-1.5 text-[13px] rounded-lg bg-[#1B1E24] border border-white/[0.07] text-[#F4F4F5] placeholder:text-[#8F94A0]"
+            className="w-full sm:w-64 px-3 py-1.5 text-[13px] rounded-lg bg-[#1B1E24] border border-white/[0.07] text-[#F4F4F5] placeholder:text-[#8F94A0]"
           />
 
           <select

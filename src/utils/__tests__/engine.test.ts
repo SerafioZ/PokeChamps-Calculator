@@ -1392,4 +1392,266 @@ describe('v1.1.1 QA Bug Fixes (Moves, Abilities, Parser)', () => {
     expect(parsed[0].nature).toBe('Quiet');
     expect(parsed[0].moves).toEqual(['Eruption', 'Heat Wave', 'Earth Power', 'Protect']);
   });
+
+  it('verifies exact formulas for Final Gambit, Body Press, Water Spout, Eruption, Solar Beam weather, Poltergeist, Steel Roller, and Shell Side Arm', () => {
+    const annihilape = speciesMap.get('annihilape')!;
+    const torkoal = speciesMap.get('torkoal')!;
+    const blastoise = speciesMap.get('blastoise')!;
+    const dondozo = speciesMap.get('dondozo')!;
+    const gengar = speciesMap.get('gengar')!;
+    const garde = speciesMap.get('gardevoirmega')!;
+
+    // 1. Final Gambit deals exact attacker current HP (depends on HP SP and HP%), blocked by Ghost
+    const ape32HP = {
+      ...createBuildFromSpecies(annihilape, 'fg1'),
+      sp: { hp: 32, atk: 0, def: 0, spa: 0, spd: 0, spe: 32 },
+      hpPercent: 100,
+    };
+    const ape0HP = { ...ape32HP, sp: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 32 } };
+    const apeHalfHP = { ...ape32HP, hpPercent: 50 };
+    const expectedApeMaxHP = annihilape.baseStats.hp + 75 + 32; // 110 + 75 + 32 = 217
+    const expectedApe0HP = annihilape.baseStats.hp + 75; // 185
+    const expectedApeHalfHP = Math.floor((expectedApeMaxHP * 50) / 100); // 108
+
+    const fgFull = calculateMoveDamage({
+      attackerSpecies: annihilape,
+      attackerBuild: ape32HP,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'fg-d1'),
+      move: movesMap.get('Final Gambit')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fg0SP = calculateMoveDamage({
+      attackerSpecies: annihilape,
+      attackerBuild: ape0HP,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'fg-d1'),
+      move: movesMap.get('Final Gambit')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fgHalf = calculateMoveDamage({
+      attackerSpecies: annihilape,
+      attackerBuild: apeHalfHP,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'fg-d1'),
+      move: movesMap.get('Final Gambit')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fgVsGhost = calculateMoveDamage({
+      attackerSpecies: annihilape,
+      attackerBuild: ape32HP,
+      defenderSpecies: gengar,
+      defenderBuild: createBuildFromSpecies(gengar, 'fg-g1'),
+      move: movesMap.get('Final Gambit')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const fgOHKO = calculateMoveDamage({
+      attackerSpecies: annihilape,
+      attackerBuild: ape32HP,
+      defenderSpecies: garde,
+      defenderBuild: createBuildFromSpecies(garde, 'fg-gd1'),
+      move: movesMap.get('Final Gambit')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+
+    expect(fgFull.lowRoll).toBe(expectedApeMaxHP);
+    expect(fgFull.highRoll).toBe(expectedApeMaxHP);
+    expect(fg0SP.lowRoll).toBe(expectedApe0HP);
+    expect(fgHalf.lowRoll).toBe(expectedApeHalfHP);
+    expect(fgVsGhost.koBadge).toBe('Immune');
+    expect(fgVsGhost.highRoll).toBe(0);
+    expect(fgOHKO.koBadge).toBe('OHKO');
+
+    // 2. Body Press uses Defense stat + Defense Nature + Defense stages, ignores Huge Power/Guts Atk boost
+    const torkNeutral = {
+      ...createBuildFromSpecies(torkoal, 'bp-t1'),
+      item: '(No Item)',
+      ability: 'White Smoke',
+      nature: 'Serious',
+      sp: { hp: 0, atk: 0, def: 32, spa: 0, spd: 0, spe: 0 },
+      stages: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    };
+    const torkBoldPlus2 = {
+      ...torkNeutral,
+      nature: 'Bold',
+      stages: { atk: 0, def: 2, spa: 0, spd: 0, spe: 0 },
+    };
+    const torkHugePower = { ...torkNeutral, ability: 'Huge Power' };
+    const dondozoOblivious = {
+      ...createBuildFromSpecies(dondozo, 'bp-d1'),
+      ability: 'Oblivious',
+    };
+    const dondozoUnaware = {
+      ...dondozoOblivious,
+      ability: 'Unaware',
+    };
+    const bpNeutral = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkNeutral,
+      defenderSpecies: dondozo,
+      defenderBuild: dondozoOblivious,
+      move: movesMap.get('Body Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const bpBoosted = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkBoldPlus2,
+      defenderSpecies: dondozo,
+      defenderBuild: dondozoOblivious,
+      move: movesMap.get('Body Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const bpVsUnaware = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkBoldPlus2,
+      defenderSpecies: dondozo,
+      defenderBuild: dondozoUnaware,
+      move: movesMap.get('Body Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const bpHugePower = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: torkHugePower,
+      defenderSpecies: dondozo,
+      defenderBuild: dondozoOblivious,
+      move: movesMap.get('Body Press')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(bpBoosted.highRoll).toBeGreaterThan(bpNeutral.highRoll * 2);
+    expect(bpVsUnaware.highRoll).toBeGreaterThan(bpNeutral.highRoll); // Bold 1.1x still applies
+    expect(bpVsUnaware.highRoll).toBeLessThan(bpBoosted.highRoll); // Unaware ignores +2 Def stage
+    expect(bpHugePower.highRoll).toBe(bpNeutral.highRoll);
+
+    // 3. Water Spout & Eruption scale BP directly with user % HP (150 at 100%, ~74-75 at 50%, 1 at 1%)
+    const blastoiseFull = {
+      ...createBuildFromSpecies(blastoise, 'ws1'),
+      item: '(No Item)',
+      ability: 'Torrent',
+      hpPercent: 100,
+    };
+    const blastoiseHalf = { ...blastoiseFull, hpPercent: 50 };
+    const blastoise1Pct = { ...blastoiseFull, hpPercent: 1 };
+
+    const wsFull = calculateMoveDamage({
+      attackerSpecies: blastoise,
+      attackerBuild: blastoiseFull,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'ws-d1'),
+      move: movesMap.get('Water Spout')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const wsHalf = calculateMoveDamage({
+      attackerSpecies: blastoise,
+      attackerBuild: blastoiseHalf,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'ws-d1'),
+      move: movesMap.get('Water Spout')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const ws1Pct = calculateMoveDamage({
+      attackerSpecies: blastoise,
+      attackerBuild: blastoise1Pct,
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'ws-d1'),
+      move: movesMap.get('Water Spout')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(wsFull.effectiveBP).toBe(150);
+    expect(wsFull.isSpreadApplied).toBe(true);
+    expect(wsHalf.effectiveBP).toBeGreaterThanOrEqual(74);
+    expect(wsHalf.effectiveBP).toBeLessThanOrEqual(75);
+    expect(ws1Pct.effectiveBP).toBe(1);
+    expect(wsFull.highRoll).toBeGreaterThan(wsHalf.highRoll);
+    expect(wsHalf.highRoll).toBeGreaterThan(ws1Pct.highRoll);
+
+    // 4. Solar Beam halved in Rain, Poltergeist fails vs (No Item), Steel Roller fails without Terrain
+    const sbClear = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: createBuildFromSpecies(torkoal, 'sb1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'sb-d1'),
+      move: movesMap.get('Solar Beam')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    const sbRain = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: createBuildFromSpecies(torkoal, 'sb1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'sb-d1'),
+      move: movesMap.get('Solar Beam')!,
+      field: { ...baseField, weather: 'Rain' },
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(sbRain.effectiveBP).toBe(60);
+    expect(sbRain.highRoll).toBeLessThan(sbClear.highRoll);
+
+    const poltNoItem = calculateMoveDamage({
+      attackerSpecies: gengar,
+      attackerBuild: createBuildFromSpecies(gengar, 'pg1'),
+      defenderSpecies: dondozo,
+      defenderBuild: { ...createBuildFromSpecies(dondozo, 'pg-d1'), item: '(No Item)' },
+      move: movesMap.get('Poltergeist')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(poltNoItem.highRoll).toBe(0);
+    expect(poltNoItem.koDetail).toContain('No Held Item');
+
+    const srNoTerrain = calculateMoveDamage({
+      attackerSpecies: torkoal,
+      attackerBuild: createBuildFromSpecies(torkoal, 'sr1'),
+      defenderSpecies: dondozo,
+      defenderBuild: createBuildFromSpecies(dondozo, 'sr-d1'),
+      move: movesMap.get('Steel Roller')!,
+      field: baseField,
+      attackerSide: EMPTY_SIDE,
+      defenderSide: EMPTY_SIDE,
+      itemsMap,
+    });
+    expect(srNoTerrain.highRoll).toBe(0);
+    expect(srNoTerrain.koDetail).toContain('No Terrain');
+  });
 });

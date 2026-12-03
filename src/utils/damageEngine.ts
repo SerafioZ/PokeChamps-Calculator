@@ -475,6 +475,26 @@ export function calculateMoveDamage(params: {
     return makeFixedDamageResult(fixedDmg, '2HKO', `Drops target to ${attackerCurrentHP} HP`);
   }
 
+  if (move.id === 'poltergeist' && (!defenderBuild.item || defenderBuild.item === '(No Item)')) {
+    return makeFixedDamageResult(0, 'Immune', 'Fails (No Held Item)', move.type, 0);
+  }
+
+  if (move.id === 'steelroller' && field.terrain === 'None') {
+    return makeFixedDamageResult(0, 'Immune', 'Fails (No Terrain)', move.type, 0);
+  }
+
+  if (move.id === 'shellsidearm') {
+    const physRes = calculateMoveDamage({
+      ...params,
+      move: { ...move, id: 'shellsidearm_phys', category: 'Physical', isContact: true },
+    });
+    const specRes = calculateMoveDamage({
+      ...params,
+      move: { ...move, id: 'shellsidearm_spec', category: 'Special', isContact: false },
+    });
+    return physRes.highRoll > specRes.highRoll ? physRes : specRes;
+  }
+
   if (move.category === 'Status' || initialBP === 0) {
     return {
       moveName: move.name,
@@ -723,6 +743,12 @@ export function calculateMoveDamage(params: {
   }
   if (move.id === 'mistyexplosion' && field.terrain === 'Misty' && attackerGrounded) {
     bpMod = chainMod(bpMod, 6144);
+  }
+  if (
+    (move.id === 'solarbeam' || move.id === 'solarblade') &&
+    (field.weather === 'Rain' || field.weather === 'Sand' || field.weather === 'Snow')
+  ) {
+    bpMod = chainMod(bpMod, 2048);
   }
   if (attackerSide.helpingHand) {
     bpMod = chainMod(bpMod, 6144);

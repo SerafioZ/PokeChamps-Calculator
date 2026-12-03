@@ -188,7 +188,7 @@ export const PokemonMovepoolModal: React.FC<PokemonMovepoolModalProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search move, type, or effect..."
-              className="w-60 px-3 py-1.5 text-[13px] rounded-lg bg-[#1B1E24] border border-white/[0.07] text-[#F4F4F5] placeholder:text-[#8F94A0]"
+              className="w-full sm:w-60 px-3 py-1.5 text-[13px] rounded-lg bg-[#1B1E24] border border-white/[0.07] text-[#F4F4F5] placeholder:text-[#8F94A0]"
             />
 
             <div className="flex items-center bg-[#0B0C0E] border border-white/[0.07] p-0.5 rounded-lg text-[12px]">
