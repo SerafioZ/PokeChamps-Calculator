@@ -8,6 +8,8 @@ import {
   MoveData,
   PokemonBuild,
   SpeciesData,
+  StatKey,
+  StatSpread,
 } from './types/pokemon';
 import { AppTab, HeaderNav } from './components/HeaderNav';
 import { EMPTY_SIDE } from './components/FieldWidget';
@@ -15,7 +17,7 @@ import { DamageCalculatorView } from './components/DamageCalculatorView';
 import { PokemonDatabaseView } from './components/PokemonDatabaseView';
 import { TypeCalculatorView } from './components/TypeCalculatorView';
 import { ShowdownModal } from './components/ShowdownModal';
-import { createBuildFromSpecies } from './utils/statEngine';
+import { clampStatSP, createBuildFromSpecies } from './utils/statEngine';
 import { exportPokemonShowdown, parseShowdownPaste } from './utils/showdownParser';
 
 const speciesList = pokemonRaw as SpeciesData[];
@@ -49,6 +51,12 @@ function sanitizeStoredBuild(
     obj.stages && typeof obj.stages === 'object' ? obj.stages : fallback.stages;
   const numOr = (val: unknown, def: number) =>
     typeof val === 'number' && Number.isFinite(val) ? val : def;
+  const stage = (val: unknown) => Math.max(-6, Math.min(6, Math.round(numOr(val, 0))));
+
+  let sp: StatSpread = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+  for (const k of ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as StatKey[]) {
+    sp = clampStatSP(sp, k, numOr(spObj[k], fallback.sp[k]));
+  }
 
   const rawMoves = Array.isArray(obj.moves) ? obj.moves : fallback.moves;
   const moves: [string, string, string, string] = [
@@ -77,20 +85,13 @@ function sanitizeStoredBuild(
     item: typeof obj.item === 'string' ? obj.item : fallback.item,
     ability: typeof obj.ability === 'string' ? obj.ability : fallback.ability,
     nature: typeof obj.nature === 'string' ? obj.nature : fallback.nature,
-    sp: {
-      hp: numOr(spObj.hp, fallback.sp.hp),
-      atk: numOr(spObj.atk, fallback.sp.atk),
-      def: numOr(spObj.def, fallback.sp.def),
-      spa: numOr(spObj.spa, fallback.sp.spa),
-      spd: numOr(spObj.spd, fallback.sp.spd),
-      spe: numOr(spObj.spe, fallback.sp.spe),
-    },
+    sp,
     stages: {
-      atk: numOr(stObj.atk, 0),
-      def: numOr(stObj.def, 0),
-      spa: numOr(stObj.spa, 0),
-      spd: numOr(stObj.spd, 0),
-      spe: numOr(stObj.spe, 0),
+      atk: stage(stObj.atk),
+      def: stage(stObj.def),
+      spa: stage(stObj.spa),
+      spd: stage(stObj.spd),
+      spe: stage(stObj.spe),
     },
     hpPercent: Math.max(1, Math.min(100, Math.round(numOr(obj.hpPercent, 100)))),
     status: validStatus,
